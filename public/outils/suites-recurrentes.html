@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suites récurrentes — MathsElites</title>
+<meta name="description" content="Étude graphique des suites récurrentes u(n+1) = f(u(n)) : toile d’araignée, points fixes, convergence — Lycée SM et CPGE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+/* Charte des outils MathsElites : fond marine, filet or. Commandes en haut, deux tracés côte à côte, diagnostic dessous. */
+:root{
+  --bg:#0b1a2f;
+  --surface:#122744;
+  --ink:#eef3fb;
+  --muted:#a9bcd8;
+  --line:#22395b;
+  --gold:#C9A227;
+  --accent:#e2c14e;
+  --curve:#dfe6fb;
+  --good:#34d399;
+  --bad:#ff8a73;
+  --warn:#c9a8e0;
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.topbar{display:flex;align-items:center;gap:14px;padding:10px 18px;background:linear-gradient(135deg,#0c2036,#123156);border-bottom:2px solid var(--gold)}
+.topbar a.back{color:#dfe8f7;text-decoration:none;font-weight:600;font-size:13.5px}
+.topbar a.back:hover{color:#fff}
+.topbar .brand{margin-left:auto;font-weight:700;color:#fff;font-size:14px}
+.topbar .brand em{font-style:italic;color:#c9a8e0}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 5px}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:16px}
+header{border-bottom:2px solid var(--gold);padding-bottom:12px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:68ch}
+h2{font-family:var(--font-display);font-size:19px;margin:0 0 8px}
+h3{font-family:var(--font-display);font-size:16px;margin:0 0 6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.muted{color:var(--muted)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 18px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>label,.field>.lbl{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.row{display:flex;align-items:center;gap:8px}
+input[type=text],input[type=number],select{
+  width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0}
+input[type=number]{width:86px;flex:none;font-family:var(--font-mono);font-size:13.5px;font-variant-numeric:tabular-nums}
+input[type=text]{font-family:var(--font-mono);font-size:14px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+input:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--bad);font-size:13px;min-height:1.2em;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+button{font:inherit;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plot h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+canvas{display:block;width:100%;aspect-ratio:1/1;border-radius:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--curve)}
+.sw.dash{border-top:2px dashed var(--muted)}
+.sw.traj{border-top-color:var(--accent)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--good);background:var(--surface)}
+.dot.bad{border-color:var(--bad)}
+.dot.warn{border-color:var(--warn)}
+.diag{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.fps{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.fps li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 9px;border:1.5px solid currentColor}
+.badge.good{color:var(--good)}.badge.bad{color:var(--bad)}.badge.warn{color:var(--warn)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+dt{color:var(--muted);font-size:13px}
+dd{margin:0;font-variant-numeric:tabular-nums}
+.tablewrap{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:4px 10px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--surface);color:var(--muted);font-family:var(--font-body);font-weight:600;font-size:12px}
+tr.last td{background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:500}
+.recall ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;max-width:90ch}
+@media (max-width:760px){
+  .grid2,.diag{grid-template-columns:1fr}
+  .wrap{padding-top:16px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="back" href="/outils/">← Outils interactifs</a>
+  <span class="brand">Maths<em>Elites</em></span>
+</div>
+<div class="wrap">
+  <header>
+    <p class="kicker">Outil interactif · Lycée SM et CPGE</p>
+    <h1>Suites récurrentes</h1>
+    <p>Étude graphique de la suite définie par u<sub>0</sub> et u<sub>n+1</sub> = f(u<sub>n</sub>) : toile d’araignée, points fixes, nature de la convergence.</p>
+  </header>
+
+  <section class="card" aria-label="Paramètres">
+    <div class="controls">
+      <div class="field">
+        <label for="preset">Exemple</label>
+        <select id="preset"></select>
+      </div>
+      <div class="field" style="grid-column:span 2;min-width:min(100%,300px)">
+        <label for="expr">f(x) =</label>
+        <input type="text" id="expr" autocomplete="off" spellcheck="false" aria-describedby="exprhelp exprerr">
+        <p class="muted" id="exprhelp" style="margin:0;font-size:12.5px">Variable x, paramètre a. Opérations + − * / ^ ; fonctions sin, cos, tan, exp, ln, sqrt, abs, atan. Ex. : 2*sqrt(x)-a, x^2+a, (x+a/x)/2.</p>
+        <p class="err" id="exprerr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="a">Paramètre a</label>
+        <div class="row"><input type="range" id="a" min="-5" max="5" step="0.01"><input type="number" id="an" step="any" aria-label="Valeur de a"></div>
+      </div>
+      <div class="field">
+        <label for="u0">Premier terme u₀</label>
+        <div class="row"><input type="range" id="u0" step="0.01"><input type="number" id="u0n" step="any" aria-label="Valeur de u₀"></div>
+      </div>
+      <div class="field">
+        <label for="n">Nombre d’itérations n</label>
+        <div class="row"><input type="range" id="n" min="0" max="100" step="1"><input type="number" id="nn" min="0" max="100" step="1" aria-label="Valeur de n"></div>
+      </div>
+      <div class="field">
+        <span class="lbl">Fenêtre (axes x et y)</span>
+        <div class="row">
+          <input type="number" id="lo" step="any" aria-label="Borne inférieure"><span class="muted">à</span><input type="number" id="hi" step="any" aria-label="Borne supérieure">
+          <button type="button" id="fit" title="Ajuster la fenêtre aux premiers termes">Ajuster</button>
+        </div>
+      </div>
+      <div class="btns">
+        <button type="button" id="step" class="primary">Terme suivant</button>
+        <button type="button" id="play">Lecture</button>
+        <button type="button" id="reset">Revenir à n = 0</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card plot" aria-label="Toile d’araignée">
+      <h2>Toile d’araignée</h2>
+      <canvas id="cob" role="img" aria-label="Courbe de f, droite y = x et construction graphique des termes de la suite"></canvas>
+      <div class="legend">
+        <span><i class="sw"></i>courbe de f</span>
+        <span><i class="sw dash"></i>droite y = x</span>
+        <span><i class="sw traj"></i>construction des termes</span>
+        <span><i class="dot"></i>point fixe attractif</span>
+        <span><i class="dot bad"></i>répulsif</span>
+        <span><i class="dot warn"></i>cas douteux</span>
+      </div>
+    </section>
+    <section class="card plot" aria-label="Termes de la suite">
+      <h2>Termes uₙ en fonction de n</h2>
+      <canvas id="seq" role="img" aria-label="Valeurs des termes de la suite selon l’indice n"></canvas>
+      <div class="legend"><span>Les droites en pointillés sont les points fixes de f dans la fenêtre.</span></div>
+    </section>
+  </div>
+
+  <div class="diag">
+    <section class="card" aria-label="Diagnostic">
+      <div id="diag"></div>
+    </section>
+    <section class="card" aria-label="Valeurs des termes">
+      <h2>Premiers termes</h2>
+      <div class="tablewrap" id="tw"><table><thead><tr><th>n</th><th>uₙ</th><th>uₙ − uₙ₋₁</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </section>
+  </div>
+
+  <section class="card recall" aria-label="Rappels de cours">
+    <h2>Rappels</h2>
+    <ul>
+      <li>Si \(f\) est continue et si \((u_n)\) converge vers \(\ell\), alors \(f(\ell)=\ell\) : une limite éventuelle est l’abscisse d’un point d’intersection de la courbe de \(f\) avec la droite \(y=x\).</li>
+      <li>Si \(f\) est croissante sur un intervalle \(I\) stable par \(f\) et si \(u_0\in I\), alors \((u_n)\) est monotone, croissante si \(u_1\geq u_0\), décroissante sinon.</li>
+      <li>Si \(f\) est décroissante sur un intervalle stable \(I\), les suites \((u_{2n})\) et \((u_{2n+1})\) sont monotones de sens contraires.</li>
+      <li>Si \(f\) est dérivable en un point fixe \(\ell\) : \(|f'(\ell)|&lt;1\) donne un point attractif, \(|f'(\ell)|&gt;1\) un point répulsif, \(|f'(\ell)|=1\) un cas douteux à étudier directement.</li>
+      <li>Si \(I\) est un intervalle fermé stable par \(f\) et si \(f\) est \(k\)-lipschitzienne sur \(I\) avec \(k&lt;1\), alors \(f\) admet un unique point fixe \(\ell\in I\) et \((u_n)\) converge vers \(\ell\), avec \(|u_n-\ell|\leq k^n|u_0-\ell|\).</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Utilitaires ---------- */
+const $ = id => document.getElementById(id);
+const SUBD = '₀₁₂₃₄₅₆₇₈₉';
+const sub = k => String(k).split('').map(d => SUBD[+d]).join('');
+const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 6 });
+function fmt(v){
+  if (v === undefined || v === null || Number.isNaN(v)) return 'indéfini';
+  if (!isFinite(v)) return v > 0 ? '+∞' : '−∞';
+  const av = Math.abs(v);
+  if (av < 5e-7) return '0';
+  if (av >= 1e7 || av < 1e-5) return v.toExponential(3).replace('.', ',');
+  return nf.format(v);
+}
+
+/* ---------- Analyseur d'expressions ---------- */
+const FUNCS = { sin:Math.sin, cos:Math.cos, tan:Math.tan, exp:Math.exp, ln:Math.log, log:Math.log, sqrt:Math.sqrt, abs:Math.abs,
+  atan:Math.atan, arctan:Math.atan, asin:Math.asin, arcsin:Math.asin, acos:Math.acos, arccos:Math.acos,
+  sinh:Math.sinh, cosh:Math.cosh, tanh:Math.tanh, floor:Math.floor };
+
+function tokenize(src){
+  const s = src.toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-').replace(/[×·]/g,'*')
+    .replace(/²/g,'^2').replace(/³/g,'^3').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/\*\*/g,'^');
+  const re = /(\d+\.?\d*|\.\d+)|([a-z]+)|([+\-*\/^()])/y;
+  const raw = [];
+  let pos = 0;
+  while (pos < s.length){
+    re.lastIndex = pos;
+    const m = re.exec(s);
+    if (!m) throw new Error('Caractère inattendu « ' + s[pos] + ' ».');
+    pos = re.lastIndex;
+    if (m[1] !== undefined) raw.push({ t:'num', v:parseFloat(m[1]) });
+    else if (m[2] !== undefined){
+      const name = m[2];
+      if (FUNCS[name]) raw.push({ t:'func', v:name });
+      else if (['x','a','pi','e'].includes(name)) raw.push({ t:'var', v:name });
+      else if (/^[xa]+$/.test(name)) name.split('').forEach(ch => raw.push({ t:'var', v:ch }));
+      else throw new Error('Nom inconnu « ' + name + ' ». Fonctions admises : sin, cos, tan, exp, ln, sqrt, abs, atan.');
+    } else raw.push({ t:'op', v:m[3] });
+  }
+  const out = [];
+  raw.forEach((tok, i) => {
+    const prev = raw[i-1];
+    if (prev){
+      const left = prev.t === 'num' || prev.t === 'var' || (prev.t === 'op' && prev.v === ')');
+      const right = tok.t === 'num' || tok.t === 'var' || tok.t === 'func' || (tok.t === 'op' && tok.v === '(');
+      if (left && right) out.push({ t:'op', v:'*' });
+    }
+    out.push(tok);
+  });
+  return out;
+}
+
+function compileExpr(src){
+  if (!src.trim()) throw new Error('Saisir une expression pour f(x).');
+  const tk = tokenize(src);
+  let i = 0, usesA = false;
+  const peekOp = v => tk[i] && tk[i].t === 'op' && tk[i].v === v;
+  const expect = v => { if (!peekOp(v)) throw new Error('Parenthèse « ' + v + ' » attendue.'); i++; };
+  function expr(){
+    let l = term();
+    while (peekOp('+') || peekOp('-')){
+      const op = tk[i++].v, L = l, R = term();
+      l = op === '+' ? (x,a) => L(x,a) + R(x,a) : (x,a) => L(x,a) - R(x,a);
+    }
+    return l;
+  }
+  function term(){
+    let l = unary();
+    while (peekOp('*') || peekOp('/')){
+      const op = tk[i++].v, L = l, R = unary();
+      l = op === '*' ? (x,a) => L(x,a) * R(x,a) : (x,a) => L(x,a) / R(x,a);
+    }
+    return l;
+  }
+  function unary(){
+    if (peekOp('-')){ i++; const u = unary(); return (x,a) => -u(x,a); }
+    if (peekOp('+')){ i++; return unary(); }
+    return power();
+  }
+  function power(){
+    const b = atom();
+    if (peekOp('^')){ i++; const e = unary(); return (x,a) => Math.pow(b(x,a), e(x,a)); }
+    return b;
+  }
+  function atom(){
+    const tok = tk[i];
+    if (!tok) throw new Error('Expression incomplète.');
+    if (tok.t === 'num'){ i++; const v = tok.v; return () => v; }
+    if (tok.t === 'var'){
+      i++;
+      if (tok.v === 'x') return x => x;
+      if (tok.v === 'a'){ usesA = true; return (x,a) => a; }
+      const c = tok.v === 'pi' ? Math.PI : Math.E; return () => c;
+    }
+    if (tok.t === 'func'){
+      i++; expect('(');
+      const inner = expr(); expect(')');
+      const F = FUNCS[tok.v];
+      return (x,a) => F(inner(x,a));
+    }
+    if (peekOp('(')){ i++; const e = expr(); expect(')'); return e; }
+    throw new Error('Symbole inattendu « ' + tok.v + ' ».');
+  }
+  const f = expr();
+  if (i < tk.length) throw new Error('Symbole inattendu « ' + tk[i].v + ' ».');
+  return { f, usesA };
+}
+
+/* ---------- Exemples ---------- */
+const PRESETS = [
+  { id:'cos',  name:'Cosinus : u ↦ cos u',          expr:'cos(x)',        a:1,   u0:0.2, lo:0,    hi:1.6 },
+  { id:'aff',  name:'Affine : a·u + 1',              expr:'a*x+1',         a:0.6, u0:4.5, lo:-1,   hi:6 },
+  { id:'sqrt', name:'Racine : √(a + u)',             expr:'sqrt(a+x)',     a:2,   u0:0.3, lo:0,    hi:4 },
+  { id:'heron',name:'Héron : (u + a/u) / 2',         expr:'(x+a/x)/2',     a:2,   u0:3.5, lo:0,    hi:4 },
+  { id:'exp',  name:'Exponentielle : e^(−u)',        expr:'exp(-x)',       a:1,   u0:0.1, lo:0,    hi:1.5 },
+  { id:'phi',  name:'Nombre d’or : 1 + 1/u',         expr:'1+1/x',         a:1,   u0:1,   lo:0,    hi:3 },
+  { id:'log',  name:'Logistique : a·u(1 − u)',       expr:'a*x*(1-x)',     a:2.8, u0:0.2, lo:0,    hi:1 },
+  { id:'cyc',  name:'Cycle d’ordre 2 : u² + a',      expr:'x^2+a',         a:-1,  u0:0.5, lo:-2,   hi:2 },
+  { id:'sin',  name:'Cas douteux : sin u',           expr:'sin(x)',        a:1,   u0:2.5, lo:-0.5, hi:3.2 },
+  { id:'custom', name:'Fonction libre',              expr:null }
+];
+
+/* ---------- État ---------- */
+const S = { f:null, usesA:false, a:1, u0:0.2, n:10, lo:0, hi:1.6, U:[], fps:[] };
+let timer = null;
+
+function setExpr(src){
+  try {
+    const c = compileExpr(src);
+    const test = c.f(0.5, S.a); // simple essai
+    void test;
+    S.f = c.f; S.usesA = c.usesA;
+    $('exprerr').textContent = '';
+    $('expr').removeAttribute('aria-invalid');
+    return true;
+  } catch (e){
+    $('exprerr').textContent = e.message;
+    $('expr').setAttribute('aria-invalid','true');
+    return false;
+  }
+}
+
+/* ---------- Calculs ---------- */
+function terms(N){
+  const U = [S.u0]; let u = S.u0;
+  for (let k = 0; k < N; k++){ u = S.f(u, S.a); U.push(u); if (!isFinite(u)) break; }
+  return U;
+}
+
+function classify(x){
+  const h = 1e-6 * Math.max(1, Math.abs(x));
+  const d = (S.f(x + h, S.a) - S.f(x - h, S.a)) / (2*h);
+  let cls, label;
+  if (!isFinite(d)){ cls = 'warn'; label = 'indéterminé'; }
+  else if (Math.abs(d) < 1 - 1e-4){ cls = 'good'; label = Math.abs(d) < 1e-4 ? 'super-attractif' : 'attractif'; }
+  else if (Math.abs(d) > 1 + 1e-4){ cls = 'bad'; label = 'répulsif'; }
+  else { cls = 'warn'; label = 'cas douteux'; }
+  return { x, d, cls, label };
+}
+
+function findFixed(){
+  const lo = S.lo, hi = S.hi, M = 4000, found = [];
+  const g = x => S.f(x, S.a) - x;
+  let x0 = lo, g0 = g(lo);
+  const push = r => {
+    const fr = S.f(r, S.a);
+    if (!isFinite(fr) || Math.abs(fr - r) > 1e-6 * (1 + Math.abs(r))) return;
+    if (!found.some(p => Math.abs(p - r) < 1e-7 * (1 + Math.abs(r)))) found.push(r);
+  };
+  if (isFinite(g0) && g0 === 0) push(lo);
+  for (let i = 1; i <= M; i++){
+    const x1 = lo + (hi - lo) * i / M, g1 = g(x1);
+    if (isFinite(g0) && isFinite(g1)){
+      if (g1 === 0) push(x1);
+      else if (g0 * g1 < 0){
+        let a = x0, b = x1, ga = g0;
+        for (let k = 0; k < 80; k++){
+          const m = (a + b) / 2, gm = g(m);
+          if (!isFinite(gm)) break;
+          if (ga * gm <= 0) b = m; else { a = m; ga = gm; }
+        }
+        push((a + b) / 2);
+      }
+    }
+    x0 = x1; g0 = g1;
+  }
+  return found.sort((p, q) => p - q).map(classify);
+}
+
+function longRun(){
+  let u = S.u0; const buf = [u];
+  for (let i = 1; i <= 3000; i++){
+    u = S.f(u, S.a);
+    if (!isFinite(u)) return { kind:'undef', rank:i };
+    if (Math.abs(u) > 1e8) return { kind:'inf', sign:u > 0 ? 1 : -1, rank:i };
+    buf.push(u);
+  }
+  const N = buf.length - 1, scale = 1 + Math.abs(buf[N]);
+  if (Math.abs(buf[N] - buf[N-1]) < 1e-10 * scale) return { kind:'conv', L:buf[N] };
+  for (let p = 2; p <= 16; p++){
+    let ok = true;
+    for (let j = 0; j < 3 * p && ok; j++) if (Math.abs(buf[N-j] - buf[N-j-p]) > 1e-7 * scale) ok = false;
+    if (ok) return { kind:'cycle', p, vals:buf.slice(N - p + 1).sort((x, y) => x - y) };
+  }
+  let mono = true; const s0 = Math.sign(buf[N] - buf[N-1]);
+  for (let j = 0; j < 100; j++) if (Math.sign(buf[N-j] - buf[N-j-1]) !== s0) { mono = false; break; }
+  if (mono && Math.abs(buf[N] - buf[N-1]) < 1e-4) return { kind:'slow', L:buf[N] };
+  return { kind:'chaos' };
+}
+
+function monotony(U){
+  const d = [];
+  for (let k = 0; k + 1 < U.length; k++) if (isFinite(U[k]) && isFinite(U[k+1])) d.push(U[k+1] - U[k]);
+  if (!d.length) return '—';
+  const eps = 1e-12;
+  if (d.every(v => Math.abs(v) <= eps)) return 'constante';
+  if (d.every(v => v >= -eps)) return d.every(v => v > eps) ? 'strictement croissante' : 'croissante';
+  if (d.every(v => v <= eps)) return d.every(v => v < -eps) ? 'strictement décroissante' : 'décroissante';
+  let alt = true;
+  for (let k = 0; k + 1 < d.length; k++) if (!(d[k] * d[k+1] < 0)) { alt = false; break; }
+  return alt && d.length > 1 ? 'non monotone (termes alternés autour d’une valeur)' : 'non monotone';
+}
+
+/* ---------- Dessin ---------- */
+function pal(){
+  const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
+  return { ink:g('--ink'), muted:g('--muted'), line:g('--line'), surface:g('--surface'), accent:g('--accent'),
+           curve:g('--curve'), good:g('--good'), bad:g('--bad'), warn:g('--warn') };
+}
+function prep(c){
+  const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const w = Math.max(160, Math.round(r.width)), h = Math.max(160, Math.round(r.height));
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)){ c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+function niceTicks(a, b, target){
+  const span = b - a; if (!(span > 0)) return [a];
+  const raw = span / target, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+  const step = (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p, out = [];
+  for (let v = Math.ceil(a / step - 1e-9) * step; v <= b + step * 1e-9; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+const clampV = (v, m) => Math.max(-m, Math.min(m, v));
+const cls2col = (P, c) => c === 'good' ? P.good : c === 'bad' ? P.bad : P.warn;
+
+function frame(ctx, P, w, h, L, T, pw, ph, xt, yt, X, Y){
+  ctx.fillStyle = P.surface; ctx.fillRect(0, 0, w, h);
+  ctx.font = '11px "IBM Plex Mono", monospace'; ctx.lineWidth = 1;
+  ctx.strokeStyle = P.line; ctx.fillStyle = P.muted;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  xt.forEach(t => { const x = Math.round(X(t)) + .5; ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke(); ctx.fillText(fmt(t), x, T + ph + 6); });
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  yt.forEach(t => { const y = Math.round(Y(t)) + .5; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke(); ctx.fillText(fmt(t), L - 6, y); });
+}
+
+function drawCob(){
+  const c = $('cob'), { ctx, w, h } = prep(c), P = pal();
+  const L = 48, R = 14, T = 14, B = 32, pw = w - L - R, ph = h - T - B;
+  const lo = S.lo, hi = S.hi, span = hi - lo;
+  const X = x => L + (x - lo) / span * pw, Y = y => T + ph - (y - lo) / span * ph;
+  const ticks = niceTicks(lo, hi, 6);
+  frame(ctx, P, w, h, L, T, pw, ph, ticks, ticks, X, Y);
+  ctx.strokeStyle = P.muted; ctx.lineWidth = 1.2;
+  if (lo < 0 && hi > 0){
+    ctx.beginPath(); ctx.moveTo(Math.round(X(0)) + .5, T); ctx.lineTo(Math.round(X(0)) + .5, T + ph);
+    ctx.moveTo(L, Math.round(Y(0)) + .5); ctx.lineTo(L + pw, Math.round(Y(0)) + .5); ctx.stroke();
+  }
+  ctx.strokeStyle = P.line; ctx.lineWidth = 1; ctx.strokeRect(L + .5, T + .5, pw, ph);
+
+  ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
+  // droite y = x
+  ctx.setLineDash([6, 5]); ctx.strokeStyle = P.muted; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(X(lo), Y(lo)); ctx.lineTo(X(hi), Y(hi)); ctx.stroke(); ctx.setLineDash([]);
+  // courbe de f
+  ctx.strokeStyle = P.curve; ctx.lineWidth = 2.3; ctx.lineJoin = 'round';
+  const N = Math.max(240, Math.round(pw)); let started = false, prevPy = 0; ctx.beginPath();
+  for (let i = 0; i <= N; i++){
+    const x = lo + span * i / N, y = S.f(x, S.a);
+    if (!isFinite(y) || Math.abs(y) > 1e6){ started = false; continue; }
+    const px = X(x), py = Y(y);
+    if (!started || Math.abs(py - prevPy) > ph * 3) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    started = true; prevPy = py;
+  }
+  ctx.stroke();
+  // construction
+  const U = S.U, V = [];
+  const y0 = Math.min(Math.max(0, lo), hi);
+  if (isFinite(U[0])) V.push([U[0], y0]);
+  for (let k = 0; k < S.n && isFinite(U[k]) && isFinite(U[k+1]); k++){
+    V.push([U[k], clampV(U[k+1], 1e7)]); V.push([clampV(U[k+1], 1e7), clampV(U[k+1], 1e7)]);
+  }
+  ctx.strokeStyle = P.accent; ctx.lineWidth = 1.7;
+  for (let i = 0; i + 1 < V.length; i++){
+    ctx.globalAlpha = 0.35 + 0.65 * (V.length > 2 ? i / (V.length - 2) : 1);
+    ctx.beginPath(); ctx.moveTo(X(V[i][0]), Y(V[i][1])); ctx.lineTo(X(V[i+1][0]), Y(V[i+1][1])); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+
+  // points fixes
+  S.fps.forEach((p, i) => {
+    const px = X(p.x), py = Y(p.x);
+    ctx.beginPath(); ctx.arc(px, py, 5.5, 0, 6.2832); ctx.fillStyle = P.surface; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = cls2col(P, p.cls); ctx.stroke();
+  });
+  // points de la suite sur la diagonale
+  const last = [];
+  for (let k = 0; k <= S.n && isFinite(U[k]); k++) last.push(k);
+  last.forEach(k => {
+    const v = U[k]; if (v < lo || v > hi) return;
+    const isLast = k === last[last.length - 1];
+    ctx.beginPath(); ctx.arc(X(v), Y(v), isLast ? 5 : 3, 0, 6.2832);
+    ctx.fillStyle = P.accent; ctx.fill();
+    if (isLast){ ctx.lineWidth = 1.8; ctx.strokeStyle = P.ink; ctx.stroke(); }
+  });
+  ctx.font = '600 12.5px "IBM Plex Sans", sans-serif'; ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  const labelled = new Set([0, 1, 2]); if (last.length) labelled.add(last[last.length - 1]);
+  labelled.forEach(k => {
+    if (!last.includes(k)) return;
+    const v = U[k]; if (v < lo || v > hi) return;
+    ctx.fillText('u' + sub(k), X(v) + 7, Y(v) + 5);
+  });
+}
+
+function drawSeq(){
+  const c = $('seq'), { ctx, w, h } = prep(c), P = pal();
+  const L = 52, R = 14, T = 14, B = 32, pw = w - L - R, ph = h - T - B;
+  const U = S.U, vals = U.filter(v => isFinite(v) && Math.abs(v) < 1e6);
+  if (!vals.length){
+    ctx.fillStyle = P.surface; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = P.muted; ctx.font = '14px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Suite non définie pour ces valeurs.', w / 2, h / 2); return;
+  }
+  let mn = Math.min(...vals), mx = Math.max(...vals);
+  const sp = (mx - mn) || 1, shown = [];
+  S.fps.forEach(p => { if (p.x >= mn - sp && p.x <= mx + sp){ shown.push(p); } });
+  shown.forEach(p => { mn = Math.min(mn, p.x); mx = Math.max(mx, p.x); });
+  const pad = (mx - mn) * 0.1 || 0.5, ylo = mn - pad, yhi = mx + pad;
+  const xmax = Math.max(S.n, 5), xlo = -0.4, xhi = xmax + 0.4;
+  const X = k => L + (k - xlo) / (xhi - xlo) * pw, Y = y => T + ph - (y - ylo) / (yhi - ylo) * ph;
+  const xt = niceTicks(0, xmax, 8).filter(Number.isInteger), yt = niceTicks(ylo, yhi, 6);
+  frame(ctx, P, w, h, L, T, pw, ph, xt, yt, X, Y);
+  ctx.strokeStyle = P.line; ctx.strokeRect(L + .5, T + .5, pw, ph);
+  ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
+  // points fixes
+  ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]);
+  shown.forEach(p => { ctx.strokeStyle = cls2col(P, p.cls); ctx.beginPath(); ctx.moveTo(L, Y(p.x)); ctx.lineTo(L + pw, Y(p.x)); ctx.stroke(); });
+  ctx.setLineDash([]);
+  // courbe des termes
+  ctx.strokeStyle = P.accent; ctx.globalAlpha = .55; ctx.lineWidth = 1.4; ctx.beginPath();
+  let began = false;
+  U.forEach((v, k) => { if (!isFinite(v)) return; const x = X(k), y = Y(clampV(v, 1e7)); if (!began){ ctx.moveTo(x, y); began = true; } else ctx.lineTo(x, y); });
+  ctx.stroke(); ctx.globalAlpha = 1;
+  const rad = S.n > 60 ? 2.5 : 3.6;
+  U.forEach((v, k) => {
+    if (!isFinite(v)) return;
+    const isLast = k === U.length - 1 || !isFinite(U[k+1]);
+    ctx.beginPath(); ctx.arc(X(k), Y(clampV(v, 1e7)), isLast ? rad + 1.6 : rad, 0, 6.2832);
+    ctx.fillStyle = P.accent; ctx.fill();
+    if (isLast){ ctx.lineWidth = 1.8; ctx.strokeStyle = P.ink; ctx.stroke(); }
+  });
+  ctx.restore();
+  ctx.font = '600 12px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+  shown.forEach(p => { ctx.fillStyle = cls2col(P, p.cls); ctx.fillText('ℓ' + sub(S.fps.indexOf(p) + 1) + ' = ' + fmt(p.x), L + pw - 6, Y(p.x) - 3); });
+}
+
+/* ---------- Diagnostic et tableau ---------- */
+function renderDiag(){
+  const fps = S.fps, U = S.U, n = S.n;
+  let h = '<h2>Points fixes sur [' + fmt(S.lo) + ' ; ' + fmt(S.hi) + ']</h2>';
+  if (!fps.length) h += '<p class="muted" style="margin:0 0 12px">Aucun point fixe dans la fenêtre : la courbe de f ne coupe pas la droite y = x.</p>';
+  else h += '<ul class="fps">' + fps.map((p, i) =>
+    '<li><span class="badge ' + p.cls + '">' + p.label + '</span><span>ℓ' + sub(i + 1) + ' ≈ <b>' + fmt(p.x) + '</b></span>' +
+    '<span class="muted">f′(ℓ' + sub(i + 1) + ') ≈ ' + fmt(p.d) + '</span></li>').join('') + '</ul>';
+
+  const lr = longRun(); let beh;
+  const near = x => { let best = -1, bd = Infinity; fps.forEach((p, i) => { const d = Math.abs(p.x - x); if (d < bd){ bd = d; best = i; } }); return { best, bd }; };
+  if (lr.kind === 'conv'){
+    const nr = near(lr.L);
+    beh = 'Converge vers <b>' + fmt(lr.L) + '</b>' + (nr.best >= 0 && nr.bd < 1e-6 * (1 + Math.abs(lr.L)) ? ' = ℓ' + sub(nr.best + 1) + '.' : ' (point fixe hors de la fenêtre).');
+  } else if (lr.kind === 'slow'){
+    const nr = near(lr.L);
+    beh = 'Convergence très lente' + (nr.best >= 0 && nr.bd < 0.1 * (S.hi - S.lo) ? ' vers ℓ' + sub(nr.best + 1) + ' = <b>' + fmt(fps[nr.best].x) + '</b>' : ' (valeur approchée ' + fmt(lr.L) + ')') + ', typique d’un cas où |f′(ℓ)| = 1.';
+  } else if (lr.kind === 'inf'){
+    beh = 'Diverge vers <b>' + (lr.sign > 0 ? '+∞' : '−∞') + '</b> (|u<sub>k</sub>| dépasse 10⁸ au rang ' + lr.rank + ').';
+  } else if (lr.kind === 'cycle'){
+    beh = 'Cycle limite d’ordre <b>' + lr.p + '</b> : {' + lr.vals.map(fmt).join(' ; ') + '}. La suite ne converge pas.';
+  } else if (lr.kind === 'undef'){
+    beh = 'La suite cesse d’être définie au rang ' + lr.rank + ' : f(u' + sub(lr.rank - 1) + ') n’existe pas.';
+  } else beh = 'Ni convergente ni périodique après 3000 itérations : comportement apériodique (chaotique) probable.';
+
+  const un = U[U.length - 1], up = U.length > 1 ? U[U.length - 2] : NaN;
+  h += '<h2>Comportement de la suite</h2><dl>' +
+       '<dt>Long terme</dt><dd>' + beh + '</dd>' +
+       '<dt>Monotonie (n premiers termes)</dt><dd>' + (n >= 1 ? monotony(U) : '—') + '</dd>' +
+       '<dt>u' + sub(U.length - 1) + '</dt><dd>' + fmt(un) + (n >= 1 && isFinite(up) && isFinite(un) ? ' <span class="muted">(écart avec le terme précédent : ' + fmt(un - up) + ')</span>' : '') + '</dd>';
+  if (U.length - 1 < n) h += '<dt>Remarque</dt><dd>Le terme u' + sub(U.length) + ' n’existe pas : f n’est pas définie en u' + sub(U.length - 1) + '.</dd>';
+  h += '</dl>';
+  $('diag').innerHTML = h;
+
+  $('tb').innerHTML = U.map((v, k) =>
+    '<tr' + (k === U.length - 1 ? ' class="last"' : '') + '><td>' + k + '</td><td>' + fmt(v) + '</td><td>' + (k ? fmt(v - U[k-1]) : '—') + '</td></tr>').join('');
+  const tw = $('tw'); tw.scrollTop = tw.scrollHeight;
+}
+
+/* ---------- Mise à jour ---------- */
+function syncInputs(){
+  const set = (r, nI, v) => { $(r).value = v; $(nI).value = v; };
+  set('a', 'an', S.a); set('u0', 'u0n', S.u0); set('n', 'nn', S.n);
+  $('lo').value = S.lo; $('hi').value = S.hi;
+  const u0 = $('u0'); u0.min = S.lo; u0.max = S.hi; u0.step = (S.hi - S.lo) / 500; u0.value = S.u0;
+  $('a').disabled = $('an').disabled = !S.usesA;
+}
+function update(){
+  S.U = terms(S.n);
+  S.fps = findFixed();
+  renderDiag(); drawCob(); drawSeq();
+}
+
+function applyPreset(p){
+  if (!p.expr) return;
+  $('expr').value = p.expr; S.a = p.a; setExpr(p.expr);
+  S.u0 = p.u0; S.lo = p.lo; S.hi = p.hi;
+  syncInputs(); update();
+}
+
+function pair(rid, nid, key, isInt){
+  const r = $(rid), nI = $(nid);
+  r.addEventListener('input', () => { S[key] = parseFloat(r.value); nI.value = r.value; if (key === 'a') reeval(); else update(); });
+  nI.addEventListener('input', () => {
+    let v = parseFloat(nI.value); if (!isFinite(v)) return;
+    if (isInt){ v = Math.max(0, Math.min(100, Math.round(v))); }
+    S[key] = v; r.value = v; if (key === 'a') reeval(); else update();
+  });
+}
+function reeval(){ update(); }
+
+/* ---------- Événements ---------- */
+const sel = $('preset');
+PRESETS.forEach(p => { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; sel.appendChild(o); });
+sel.addEventListener('change', () => { const p = PRESETS.find(q => q.id === sel.value); if (p && p.expr) applyPreset(p); });
+$('expr').addEventListener('input', () => {
+  sel.value = 'custom';
+  if (setExpr($('expr').value)){ syncInputs(); update(); }
+});
+pair('a', 'an', 'a', false); pair('u0', 'u0n', 'u0', false); pair('n', 'nn', 'n', true);
+['lo', 'hi'].forEach(id => $(id).addEventListener('input', () => {
+  const lo = parseFloat($('lo').value), hi = parseFloat($('hi').value);
+  if (isFinite(lo) && isFinite(hi) && lo < hi){ S.lo = lo; S.hi = hi; const u0 = $('u0'); u0.min = lo; u0.max = hi; u0.step = (hi - lo) / 500; u0.value = S.u0; update(); }
+}));
+$('fit').addEventListener('click', () => {
+  const U = terms(60).filter(v => isFinite(v) && Math.abs(v) < 1e4);
+  if (!U.length) return;
+  let mn = Math.min(...U), mx = Math.max(...U);
+  if (mx - mn < 1e-6){ mn -= 1; mx += 1; }
+  const pad = (mx - mn) * 0.15;
+  S.lo = +(mn - pad).toPrecision(3); S.hi = +(mx + pad).toPrecision(3);
+  syncInputs(); update();
+});
+function stop(){ if (timer){ clearInterval(timer); timer = null; } $('play').textContent = 'Lecture'; }
+$('step').addEventListener('click', () => { stop(); if (S.n < 100){ S.n++; syncInputs(); update(); } });
+$('reset').addEventListener('click', () => { stop(); S.n = 0; syncInputs(); update(); });
+$('play').addEventListener('click', () => {
+  if (timer){ stop(); return; }
+  if (S.n >= 100){ S.n = 0; }
+  $('play').textContent = 'Pause';
+  timer = setInterval(() => { if (S.n >= 100){ stop(); return; } S.n++; syncInputs(); update(); }, 450);
+});
+
+if (window.ResizeObserver){ const ro = new ResizeObserver(() => { drawCob(); drawSeq(); }); ro.observe($('cob')); ro.observe($('seq')); }
+else window.addEventListener('resize', () => { drawCob(); drawSeq(); });
+const redraw = () => { drawCob(); drawSeq(); };
+if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+new MutationObserver(redraw).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+
+applyPreset(PRESETS[0]);
+})();
+</script>
+</body>
+</html>

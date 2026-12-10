@@ -68,6 +68,32 @@ Testez vos connaissances, puis validez pour voir votre score.
   <p class="qcm-score"></p>
 </div>
 
+<div id="video-symetries-ex9-roi-reine" style="scroll-margin-top:5rem;"></div>
+
+## Vidéo — Exercice 9 : les règles du Roi et de la Reine
+
+<div class="video-me" style="max-width:760px;margin:1.5rem auto;border:2px solid #C8932B;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(27,58,107,.25);">
+  <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" preload="none" poster="/videos/symetries-ex9-roi-reine-poster.jpg" style="display:block;width:100%;height:auto;background:#000;">
+    <source src="/videos/symetries-ex9-roi-reine.mp4" type="video/mp4" />
+    Votre navigateur ne peut pas lire cette vidéo.
+  </video>
+</div>
+
+*Capsule consacrée à l’exercice 9, lecture en ligne uniquement.*
+
+<div id="video-symetries-ex10-integrales" style="scroll-margin-top:5rem;"></div>
+
+## Vidéo — Exercice 10 : quatre intégrales et la symétrie
+
+<div class="video-me" style="max-width:760px;margin:1.5rem auto;border:2px solid #C8932B;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(27,58,107,.25);">
+  <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" preload="none" poster="/videos/symetries-ex10-integrales-poster.jpg" style="display:block;width:100%;height:auto;background:#000;">
+    <source src="/videos/symetries-ex10-integrales.mp4" type="video/mp4" />
+    Votre navigateur ne peut pas lire cette vidéo.
+  </video>
+</div>
+
+*Capsule consacrée à l’exercice 10, lecture en ligne uniquement.*
+
 ---
 
 ## Pour aller plus loin

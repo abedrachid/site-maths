@@ -32,6 +32,40 @@ Cours, fiche résumé, QCM et série d'exercices sont consultables séparément 
 Le chapitre est proposé **en documents séparés** — cours démontré (avec compléments), fiche résumé d'une page, QCM de 21 questions et son corrigé, série de 12 exercices et 4 problèmes et ses corrigés — ou **en un seul PDF** (onglet « Chapitre complet »). Cliquez sur un onglet pour changer de document.
 :::
 
+<div id="suites-recurrentes" style="scroll-margin-top:5rem;"></div>
+
+## Outil interactif — Suites récurrentes
+
+Visualise la suite $u_{n+1}=f(u_n)$ : **toile d'araignée**, **points fixes** (attractifs ou répulsifs, selon $|f'(\ell)|$), monotonie et nature de la convergence. Choisis une fonction, règle $u_0$ et le paramètre $a$, puis fais avancer les termes un à un. Neuf exemples sont prêts : $\cos$, Héron, nombre d'or, suite logistique, cycle d'ordre 2, cas douteux $\sin$, etc.
+
+<a class="qcm-launch" href="/outils/suites-recurrentes.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.55em;margin:.6rem 0;padding:.85em 1.5em;background:#1B3A6B;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;border-bottom:3px solid #C8932B;box-shadow:0 6px 18px rgba(27,58,107,.28);">▶ Ouvrir l'outil — toile d'araignée</a>
+
+<div id="video-suites-adjacentes-correction" style="scroll-margin-top:5rem;"></div>
+
+## Vidéo — Suites adjacentes, somme alternée et accélération de convergence
+
+<div class="video-me" style="max-width:760px;margin:1.5rem auto;border:2px solid #C8932B;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(27,58,107,.25);">
+  <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" preload="none" poster="/videos/suites-adjacentes-correction-poster.jpg" style="display:block;width:100%;height:auto;background:#000;">
+    <source src="/videos/suites-adjacentes-correction.mp4" type="video/mp4" />
+    Votre navigateur ne peut pas lire cette vidéo.
+  </video>
+</div>
+
+*Correction détaillée de l’exercice 1 (questions 1 à 4), lecture en ligne uniquement.*
+
+<div id="video-suites-produits-ex01" style="scroll-margin-top:5rem;"></div>
+
+## Vidéo — Exercice 01 — Suites et produits
+
+<div class="video-me" style="max-width:760px;margin:1.5rem auto;border:2px solid #C8932B;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(27,58,107,.25);">
+  <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" preload="none" poster="/videos/suites-produits-ex01-poster.jpg" style="display:block;width:100%;height:auto;background:#000;">
+    <source src="/videos/suites-produits-ex01.mp4" type="video/mp4" />
+    Votre navigateur ne peut pas lire cette vidéo.
+  </video>
+</div>
+
+*Correction détaillée de l’exercice 01, lecture en ligne uniquement.*
+
 ## Pour aller plus loin
 
 - [Limites et continuité →](/terminale/limites)

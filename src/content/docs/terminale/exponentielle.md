@@ -28,6 +28,19 @@ Tous les documents du chapitre **Fonction exponentielle** sont consultables dire
 L'onglet **Chapitre complet** (35 pages) réunit le cours, la fiche, le QCM de 21 questions avec son **corrigé détaillé**, les exercices et problèmes avec leurs **corrigés**, et des compléments.
 :::
 
+<div id="video-encadrement-exp-correction" style="scroll-margin-top:5rem;"></div>
+
+## Vidéo — Encadrement de e^(−x) et limite non usuelle
+
+<div class="video-me" style="max-width:760px;margin:1.5rem auto;border:2px solid #C8932B;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(27,58,107,.25);">
+  <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" preload="none" poster="/videos/encadrement-exp-correction-poster.jpg" style="display:block;width:100%;height:auto;background:#000;">
+    <source src="/videos/encadrement-exp-correction.mp4" type="video/mp4" />
+    Votre navigateur ne peut pas lire cette vidéo.
+  </video>
+</div>
+
+*Correction détaillée, lecture en ligne uniquement.*
+
 ---
 
 ## Pour aller plus loin

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sommes de Riemann — MathsElites</title>
+<meta name="description" content="Sommes de Riemann : rectangles, point milieu, trapèzes, encadrement et vitesse de convergence — Lycée SM et CPGE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+/* Charte des outils MathsElites : fond marine, filet or. Commandes en haut, aire approchée à gauche, convergence à droite, résultats dessous. */
+:root{
+  --bg:#0b1a2f;
+  --surface:#122744;
+  --ink:#eef3fb;
+  --muted:#a9bcd8;
+  --line:#22395b;
+  --gold:#C9A227;
+  --accent:#e2c14e;
+  --curve:#dfe6fb;
+  --good:#34d399;
+  --bad:#ff8a73;
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.topbar{display:flex;align-items:center;gap:14px;padding:10px 18px;background:linear-gradient(135deg,#0c2036,#123156);border-bottom:2px solid var(--gold)}
+.topbar a.back{color:#dfe8f7;text-decoration:none;font-weight:600;font-size:13.5px}
+.topbar a.back:hover{color:#fff}
+.topbar .brand{margin-left:auto;font-weight:700;color:#fff;font-size:14px}
+.topbar .brand em{font-style:italic;color:#c9a8e0}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 5px}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:16px}
+header{border-bottom:2px solid var(--gold);padding-bottom:12px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:70ch}
+h2{font-family:var(--font-display);font-size:19px;margin:0 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.muted{color:var(--muted)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 18px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>label,.field>.lbl{font-size:12.5px;font-weight:600;color:var(--muted)}
+.row{display:flex;align-items:center;gap:8px}
+input[type=text],input[type=number],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0}
+input[type=number]{width:92px;flex:none;font-family:var(--font-mono);font-size:13.5px;font-variant-numeric:tabular-nums}
+input[type=text]{font-family:var(--font-mono);font-size:14px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--bad);font-size:13px;min-height:1.2em;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+button{font:inherit;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+canvas{display:block;width:100%;aspect-ratio:1/1;border-radius:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:11px;border-radius:2px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.sw.neg{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 35%,transparent)}
+.sw.line{height:0;border:0;border-top:2.5px solid var(--curve);background:none;border-radius:0}
+.sw.dash{height:0;border:0;border-top:2px dashed var(--good);background:none;border-radius:0}
+.diag{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px}
+dt{color:var(--muted);font-size:13px}
+dd{margin:0;font-variant-numeric:tabular-nums}
+.big{font-family:var(--font-display);font-size:22px;font-weight:700}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:4px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--surface);color:var(--muted);font-family:var(--font-body);font-weight:600;font-size:12px}
+tr.cur td{background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:500}
+.recall ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;max-width:92ch}
+@media (max-width:760px){.grid2,.diag{grid-template-columns:1fr}.wrap{padding-top:16px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="back" href="/outils/">← Outils interactifs</a>
+  <span class="brand">Maths<em>Elites</em></span>
+</div>
+<div class="wrap">
+  <header>
+    <p class="kicker">Outil interactif · Lycée SM et CPGE</p>
+    <h1>Sommes de Riemann</h1>
+    <p>Approximation de l’intégrale de f sur [a ; b] par n rectangles ou trapèzes : aire colorée, encadrement par les sommes inférieure et supérieure, vitesse de convergence.</p>
+  </header>
+
+  <section class="card" aria-label="Paramètres">
+    <div class="controls">
+      <div class="field">
+        <label for="preset">Exemple</label>
+        <select id="preset"></select>
+      </div>
+      <div class="field" style="grid-column:span 2;min-width:min(100%,300px)">
+        <label for="expr">f(x) =</label>
+        <input type="text" id="expr" autocomplete="off" spellcheck="false" aria-describedby="exprhelp exprerr">
+        <p class="muted" id="exprhelp" style="margin:0;font-size:12.5px">Variable x. Opérations + − * / ^ ; fonctions sin, cos, tan, exp, ln, sqrt, abs, atan ; constantes pi et e.</p>
+        <p class="err" id="exprerr" role="alert"></p>
+      </div>
+      <div class="field">
+        <span class="lbl">Intervalle [a ; b]</span>
+        <div class="row"><input type="number" id="A" step="any" aria-label="Borne a"><span class="muted">à</span><input type="number" id="B" step="any" aria-label="Borne b"></div>
+      </div>
+      <div class="field">
+        <label for="method">Méthode</label>
+        <select id="method">
+          <option value="left">Rectangles à gauche</option>
+          <option value="right">Rectangles à droite</option>
+          <option value="mid">Point milieu</option>
+          <option value="trap">Trapèzes</option>
+          <option value="inf">Somme inférieure</option>
+          <option value="sup">Somme supérieure</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="n">Nombre de subdivisions n</label>
+        <div class="row"><input type="range" id="n" min="1" max="200" step="1"><input type="number" id="nn" min="1" max="200" step="1" aria-label="Valeur de n"></div>
+      </div>
+      <div class="btns">
+        <button type="button" id="play" class="primary">Lecture</button>
+        <button type="button" id="dbl">Doubler n</button>
+        <button type="button" id="reset">n = 1</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" aria-label="Aire approchée">
+      <h2>Aire approchée</h2>
+      <canvas id="cv" role="img" aria-label="Courbe de f et rectangles ou trapèzes de la somme de Riemann"></canvas>
+      <div class="legend">
+        <span><i class="sw line"></i>courbe de f</span>
+        <span><i class="sw"></i>aire comptée positivement</span>
+        <span><i class="sw neg"></i>aire comptée négativement</span>
+      </div>
+    </section>
+    <section class="card" aria-label="Convergence">
+      <h2>Sₖ en fonction de k</h2>
+      <canvas id="cs" role="img" aria-label="Valeurs de la somme de Riemann selon le nombre de subdivisions, comparées à l’intégrale"></canvas>
+      <div class="legend">
+        <span><i class="sw dash"></i>valeur de l’intégrale</span>
+        <span><i class="sw"></i>bande entre sommes inférieure et supérieure</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="diag">
+    <section class="card" aria-label="Résultats">
+      <h2>Résultats</h2>
+      <div id="res"></div>
+    </section>
+    <section class="card" aria-label="Convergence en puissances de 2">
+      <h2>Valeurs pour n = 1, 2, 4, 8…</h2>
+      <div class="tablewrap"><table><thead><tr><th>n</th><th>Sₙ</th><th>|Sₙ − I|</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </section>
+  </div>
+
+  <section class="card recall" aria-label="Rappels de cours">
+    <h2>Rappels</h2>
+    <ul>
+      <li>Pour \(f\) continue sur \([a,b]\), les sommes de Riemann \(S_n=\dfrac{b-a}{n}\displaystyle\sum_{k=1}^{n} f\!\left(a+k\,\dfrac{b-a}{n}\right)\) tendent vers \(\displaystyle\int_a^b f(x)\,dx\) quand \(n\to+\infty\). Même limite avec les points \(k-1\) (à gauche), le milieu, ou n’importe quel point de chaque sous-intervalle.</li>
+      <li>Sur \([0,1]\) : \(\dfrac1n\displaystyle\sum_{k=1}^{n} f\!\left(\dfrac kn\right)\longrightarrow\int_0^1 f(x)\,dx\). C’est la méthode pour calculer la limite de sommes du type \(\displaystyle\sum_{k=1}^{n}\dfrac{n}{n^2+k^2}\), qui tend vers \(\dfrac{\pi}{4}\).</li>
+      <li>Si \(f\) est monotone, les sommes à gauche et à droite encadrent l’intégrale et leur écart vaut \(\dfrac{(b-a)\,|f(b)-f(a)|}{n}\), d’où \(\left|S_n-I\right|\leq\dfrac{(b-a)\,|f(b)-f(a)|}{n}\).</li>
+      <li>Si \(f\) est de classe \(\mathcal C^1\) : \(\left|I-S_n\right|\leq\dfrac{(b-a)^2\,M_1}{2n}\) pour les rectangles à gauche ou à droite, avec \(M_1=\sup|f'|\). L’erreur est en \(1/n\).</li>
+      <li>Si \(f\) est de classe \(\mathcal C^2\) : l’erreur est en \(1/n^2\) pour les trapèzes, \(\dfrac{(b-a)^3M_2}{12\,n^2}\), et pour le point milieu, \(\dfrac{(b-a)^3M_2}{24\,n^2}\), avec \(M_2=\sup|f''|\).</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const SUBD = '₀₁₂₃₄₅₆₇₈₉';
+const sub = k => String(k).split('').map(d => SUBD[+d]).join('');
+const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 6 });
+function fmt(v){
+  if (v === undefined || v === null || Number.isNaN(v)) return 'indéfini';
+  if (!isFinite(v)) return v > 0 ? '+∞' : '−∞';
+  const av = Math.abs(v);
+  if (av < 1e-13) return '0';
+  if (av >= 1e7 || av < 1e-5) return v.toExponential(3).replace('.', ',');
+  return nf.format(v);
+}
+
+/* ---------- Analyseur d'expressions ---------- */
+const FUNCS = { sin:Math.sin, cos:Math.cos, tan:Math.tan, exp:Math.exp, ln:Math.log, log:Math.log, sqrt:Math.sqrt, abs:Math.abs,
+  atan:Math.atan, arctan:Math.atan, asin:Math.asin, arcsin:Math.asin, acos:Math.acos, arccos:Math.acos,
+  sinh:Math.sinh, cosh:Math.cosh, tanh:Math.tanh, floor:Math.floor };
+function tokenize(src){
+  const s = src.toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-').replace(/[×·]/g,'*')
+    .replace(/²/g,'^2').replace(/³/g,'^3').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/\*\*/g,'^');
+  const re = /(\d+\.?\d*|\.\d+)|([a-z]+)|([+\-*\/^()])/y;
+  const raw = []; let pos = 0;
+  while (pos < s.length){
+    re.lastIndex = pos;
+    const m = re.exec(s);
+    if (!m) throw new Error('Caractère inattendu « ' + s[pos] + ' ».');
+    pos = re.lastIndex;
+    if (m[1] !== undefined) raw.push({ t:'num', v:parseFloat(m[1]) });
+    else if (m[2] !== undefined){
+      const name = m[2];
+      if (FUNCS[name]) raw.push({ t:'func', v:name });
+      else if (['x','pi','e'].includes(name)) raw.push({ t:'var', v:name });
+      else if (/^x+$/.test(name)) name.split('').forEach(ch => raw.push({ t:'var', v:ch }));
+      else throw new Error('Nom inconnu « ' + name + ' ». Fonctions admises : sin, cos, tan, exp, ln, sqrt, abs, atan.');
+    } else raw.push({ t:'op', v:m[3] });
+  }
+  const out = [];
+  raw.forEach((tok, i) => {
+    const prev = raw[i-1];
+    if (prev){
+      const left = prev.t === 'num' || prev.t === 'var' || (prev.t === 'op' && prev.v === ')');
+      const right = tok.t === 'num' || tok.t === 'var' || tok.t === 'func' || (tok.t === 'op' && tok.v === '(');
+      if (left && right) out.push({ t:'op', v:'*' });
+    }
+    out.push(tok);
+  });
+  return out;
+}
+function compileExpr(src){
+  if (!src.trim()) throw new Error('Saisir une expression pour f(x).');
+  const tk = tokenize(src); let i = 0;
+  const peekOp = v => tk[i] && tk[i].t === 'op' && tk[i].v === v;
+  const expect = v => { if (!peekOp(v)) throw new Error('Parenthèse « ' + v + ' » attendue.'); i++; };
+  function expr(){ let l = term(); while (peekOp('+') || peekOp('-')){ const op = tk[i++].v, L = l, R = term(); l = op === '+' ? x => L(x) + R(x) : x => L(x) - R(x); } return l; }
+  function term(){ let l = unary(); while (peekOp('*') || peekOp('/')){ const op = tk[i++].v, L = l, R = unary(); l = op === '*' ? x => L(x) * R(x) : x => L(x) / R(x); } return l; }
+  function unary(){ if (peekOp('-')){ i++; const u = unary(); return x => -u(x); } if (peekOp('+')){ i++; return unary(); } return power(); }
+  function power(){ const b = atom(); if (peekOp('^')){ i++; const e = unary(); return x => Math.pow(b(x), e(x)); } return b; }
+  function atom(){
+    const tok = tk[i];
+    if (!tok) throw new Error('Expression incomplète.');
+    if (tok.t === 'num'){ i++; const v = tok.v; return () => v; }
+    if (tok.t === 'var'){ i++; if (tok.v === 'x') return x => x; const c = tok.v === 'pi' ? Math.PI : Math.E; return () => c; }
+    if (tok.t === 'func'){ i++; expect('('); const inner = expr(); expect(')'); const F = FUNCS[tok.v]; return x => F(inner(x)); }
+    if (peekOp('(')){ i++; const e = expr(); expect(')'); return e; }
+    throw new Error('Symbole inattendu « ' + tok.v + ' ».');
+  }
+  const f = expr();
+  if (i < tk.length) throw new Error('Symbole inattendu « ' + tk[i].v + ' ».');
+  return f;
+}
+
+/* ---------- Exemples ---------- */
+const PRESETS = [
+  { id:'sq',   name:'x² sur [0 ; 1]',                       expr:'x^2',          A:0, B:1, n:6,  m:'left',  exact:'1/3' },
+  { id:'sin',  name:'sin x sur [0 ; π]',                     expr:'sin(x)',       A:0, B:Math.PI, n:5, m:'mid', exact:'2' },
+  { id:'lim',  name:'Limite de Σ n/(n²+k²), vers π/4',       expr:'1/(1+x^2)',    A:0, B:1, n:8,  m:'right', exact:'π/4 ≈ 0,785398' },
+  { id:'sqrt', name:'√x sur [0 ; 1] (dérivée non bornée)',   expr:'sqrt(x)',      A:0, B:1, n:8,  m:'right', exact:'2/3' },
+  { id:'gauss',name:'e^(−x²) sur [0 ; 2]',                   expr:'exp(-x^2)',    A:0, B:2, n:6,  m:'trap',  exact:'(√π/2)·erf(2) ≈ 0,882081' },
+  { id:'sgn',  name:'x³ − 2x sur [−1 ; 2] (aire signée)',    expr:'x^3-2*x',      A:-1,B:2, n:9,  m:'left',  exact:'3/4' },
+  { id:'inv',  name:'1/x sur [1 ; e]',                       expr:'1/x',          A:1, B:Math.E, n:6, m:'right', exact:'1' },
+  { id:'ln',   name:'ln(1 + x) sur [0 ; 1]',                 expr:'ln(1+x)',      A:0, B:1, n:6,  m:'mid',   exact:'2 ln 2 − 1 ≈ 0,386294' },
+  { id:'custom', name:'Fonction libre', expr:null }
+];
+
+/* ---------- État et calculs ---------- */
+const S = { f:null, A:0, B:1, n:6, m:'left', exact:'', bad:'', I:NaN, data:null };
+let timer = null;
+const METHOD_NAMES = { left:'Rectangles à gauche', right:'Rectangles à droite', mid:'Point milieu', trap:'Trapèzes', inf:'Somme inférieure', sup:'Somme supérieure' };
+
+function minmax(x0, x1){
+  let mn = Infinity, mx = -Infinity; const m = 16;
+  for (let j = 0; j <= m; j++){ const v = S.f(x0 + (x1 - x0) * j / m); if (v < mn) mn = v; if (v > mx) mx = v; }
+  return [mn, mx];
+}
+function height(method, x0, x1){
+  switch (method){
+    case 'left':  return S.f(x0);
+    case 'right': return S.f(x1);
+    case 'mid':   return S.f((x0 + x1) / 2);
+    case 'trap':  return (S.f(x0) + S.f(x1)) / 2;
+    case 'inf':   return minmax(x0, x1)[0];
+    default:      return minmax(x0, x1)[1];
+  }
+}
+function sumAt(method, n){
+  const h = (S.B - S.A) / n; let s = 0;
+  for (let i = 0; i < n; i++){ const x0 = S.A + i * h; s += height(method, x0, x0 + h); }
+  return s * h;
+}
+function simpson(){
+  const N = 4000, h = (S.B - S.A) / N; let s = S.f(S.A) + S.f(S.B);
+  for (let i = 1; i < N; i++) s += S.f(S.A + i * h) * (i % 2 ? 4 : 2);
+  return s * h / 3;
+}
+function isMonotone(){
+  let up = true, down = true, prev = S.f(S.A);
+  for (let j = 1; j <= 400; j++){ const v = S.f(S.A + (S.B - S.A) * j / 400); if (v < prev - 1e-12) up = false; if (v > prev + 1e-12) down = false; prev = v; }
+  return up || down;
+}
+
+function recompute(){
+  S.bad = '';
+  if (!(S.B > S.A)) { S.bad = 'La borne b doit être strictement supérieure à la borne a.'; return; }
+  let check = 0;
+  for (let j = 0; j <= 200; j++){ const v = S.f(S.A + (S.B - S.A) * j / 200); if (!isFinite(v)){ check = 1; break; } }
+  if (check){ S.bad = 'f n’est pas définie (ou pas finie) en tout point de [a ; b] : choisir un autre intervalle.'; return; }
+  S.I = simpson();
+  const K = Math.min(200, Math.max(S.n, 40));
+  const Sk = [], lo = [], hi = [];
+  for (let k = 1; k <= K; k++){ Sk.push(sumAt(S.m, k)); lo.push(sumAt('inf', k)); hi.push(sumAt('sup', k)); }
+  S.data = { K, Sk, lo, hi };
+}
+
+/* ---------- Dessin ---------- */
+function pal(){
+  const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
+  return { ink:g('--ink'), muted:g('--muted'), line:g('--line'), surface:g('--surface'), accent:g('--accent'), curve:g('--curve'), good:g('--good'), bad:g('--bad') };
+}
+function prep(c){
+  const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const w = Math.max(160, Math.round(r.width)), h = Math.max(160, Math.round(r.height));
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)){ c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+function niceTicks(a, b, target){
+  const span = b - a; if (!(span > 0)) return [a];
+  const raw = span / target, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+  const step = (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p, out = [];
+  for (let v = Math.ceil(a / step - 1e-9) * step; v <= b + step * 1e-9; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+function frame(ctx, P, w, h, L, T, pw, ph, xt, yt, X, Y){
+  ctx.fillStyle = P.surface; ctx.fillRect(0, 0, w, h);
+  ctx.font = '11px "IBM Plex Mono", monospace'; ctx.lineWidth = 1; ctx.strokeStyle = P.line; ctx.fillStyle = P.muted;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  xt.forEach(t => { const x = Math.round(X(t)) + .5; ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke(); ctx.fillText(fmt(t), x, T + ph + 6); });
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  yt.forEach(t => { const y = Math.round(Y(t)) + .5; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke(); ctx.fillText(fmt(t), L - 6, y); });
+}
+function message(c, text){
+  const { ctx, w, h } = prep(c), P = pal();
+  ctx.fillStyle = P.surface; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = P.muted; ctx.font = '14px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(text, w / 2, h / 2);
+}
+
+function drawArea(){
+  const c = $('cv');
+  if (S.bad){ message(c, 'Tracé impossible'); return; }
+  const { ctx, w, h } = prep(c), P = pal();
+  const L = 48, R = 14, T = 14, B = 32, pw = w - L - R, ph = h - T - B;
+  const padx = (S.B - S.A) * 0.04, xlo = S.A - padx, xhi = S.B + padx;
+  let mn = 0, mx = 0; const NS = 400;
+  for (let j = 0; j <= NS; j++){ const v = S.f(S.A + (S.B - S.A) * j / NS); if (v < mn) mn = v; if (v > mx) mx = v; }
+  if (mx - mn < 1e-9){ mx += 1; mn -= 1; }
+  const pad = (mx - mn) * 0.08, ylo = mn - pad, yhi = mx + pad;
+  const X = x => L + (x - xlo) / (xhi - xlo) * pw, Y = y => T + ph - (y - ylo) / (yhi - ylo) * ph;
+  frame(ctx, P, w, h, L, T, pw, ph, niceTicks(S.A, S.B, 6), niceTicks(ylo, yhi, 6), X, Y);
+  ctx.strokeStyle = P.muted; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(L, Math.round(Y(0)) + .5); ctx.lineTo(L + pw, Math.round(Y(0)) + .5); ctx.stroke();
+  ctx.strokeStyle = P.line; ctx.strokeRect(L + .5, T + .5, pw, ph);
+  ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
+  const n = S.n, hh = (S.B - S.A) / n, outline = n <= 80;
+  for (let i = 0; i < n; i++){
+    const x0 = S.A + i * hh, x1 = x0 + hh; let y0, y1;
+    if (S.m === 'trap'){ y0 = S.f(x0); y1 = S.f(x1); } else { y0 = y1 = height(S.m, x0, x1); }
+    const neg = (y0 + y1) < 0, col = neg ? P.bad : P.accent;
+    ctx.beginPath(); ctx.moveTo(X(x0), Y(0)); ctx.lineTo(X(x0), Y(y0)); ctx.lineTo(X(x1), Y(y1)); ctx.lineTo(X(x1), Y(0)); ctx.closePath();
+    ctx.globalAlpha = 0.33; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = 1;
+    if (outline){ ctx.lineWidth = 1.2; ctx.strokeStyle = col; ctx.stroke(); }
+  }
+  ctx.strokeStyle = P.curve; ctx.lineWidth = 2.3; ctx.lineJoin = 'round'; ctx.beginPath();
+  const N = Math.max(240, Math.round(pw));
+  for (let j = 0; j <= N; j++){ const x = S.A + (S.B - S.A) * j / N, y = S.f(x); if (j === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y)); }
+  ctx.stroke(); ctx.restore();
+}
+
+function drawConv(){
+  const c = $('cs');
+  if (S.bad || !S.data){ message(c, 'Tracé impossible'); return; }
+  const { ctx, w, h } = prep(c), P = pal(), D = S.data;
+  const L = 52, R = 14, T = 14, B = 32, pw = w - L - R, ph = h - T - B;
+  const all = [S.I].concat(D.Sk, D.lo, D.hi).filter(isFinite);
+  let mn = Math.min(...all), mx = Math.max(...all);
+  // l'échelle se resserre autour de I : on coupe les premières valeurs trop éloignées
+  const spanI = Math.max(Math.abs(S.I), 1e-9);
+  const cap = (v) => Math.max(S.I - 1.2 * spanI, Math.min(S.I + 1.2 * spanI, v));
+  mn = cap(mn); mx = cap(mx);
+  if (mx - mn < 1e-12){ mx += 1; mn -= 1; }
+  const pad = (mx - mn) * 0.1, ylo = mn - pad, yhi = mx + pad, xlo = 0.4, xhi = D.K + 0.6;
+  const X = k => L + (k - xlo) / (xhi - xlo) * pw, Y = y => T + ph - (y - ylo) / (yhi - ylo) * ph;
+  const xt = niceTicks(1, D.K, 8).filter(Number.isInteger);
+  frame(ctx, P, w, h, L, T, pw, ph, xt, niceTicks(ylo, yhi, 6), X, Y);
+  ctx.strokeStyle = P.line; ctx.strokeRect(L + .5, T + .5, pw, ph);
+  ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
+  ctx.beginPath();
+  D.hi.forEach((v, i) => { const x = X(i + 1), y = Y(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+  for (let i = D.lo.length - 1; i >= 0; i--) ctx.lineTo(X(i + 1), Y(D.lo[i]));
+  ctx.closePath(); ctx.globalAlpha = 0.2; ctx.fillStyle = P.accent; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.setLineDash([6, 5]); ctx.lineWidth = 1.8; ctx.strokeStyle = P.good;
+  ctx.beginPath(); ctx.moveTo(L, Y(S.I)); ctx.lineTo(L + pw, Y(S.I)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = P.accent; ctx.globalAlpha = 0.6; ctx.lineWidth = 1.4; ctx.beginPath();
+  D.Sk.forEach((v, i) => { const x = X(i + 1), y = Y(Math.max(ylo - 5 * (yhi - ylo), Math.min(yhi + 5 * (yhi - ylo), v))); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+  ctx.stroke(); ctx.globalAlpha = 1;
+  const rad = D.K > 80 ? 2.2 : 3.4;
+  D.Sk.forEach((v, i) => {
+    const cur = (i + 1) === S.n;
+    ctx.beginPath(); ctx.arc(X(i + 1), Y(v), cur ? rad + 2.4 : rad, 0, 6.2832); ctx.fillStyle = P.accent; ctx.fill();
+    if (cur){ ctx.lineWidth = 1.8; ctx.strokeStyle = P.ink; ctx.stroke(); }
+  });
+  ctx.restore();
+  ctx.font = '600 12px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillStyle = P.good;
+  ctx.fillText('I ≈ ' + fmt(S.I), L + pw - 6, Y(S.I) - 4);
+}
+
+/* ---------- Résultats ---------- */
+function renderRes(){
+  if (S.bad){ $('res').innerHTML = '<p class="err" style="min-height:0">' + S.bad + '</p>'; $('tb').innerHTML = ''; return; }
+  const n = S.n, Sn = S.data.Sk[n - 1] !== undefined ? S.data.Sk[n - 1] : sumAt(S.m, n), I = S.I, err = Math.abs(Sn - I);
+  const lo = sumAt('inf', n), hi = sumAt('sup', n), width = hi - lo;
+  let order = '—';
+  if (2 * n <= 2000){
+    const e2 = Math.abs(sumAt(S.m, 2 * n) - I);
+    if (err > 1e-11 && e2 > 1e-11){ const p = Math.log2(err / e2); order = '≈ ' + fmt(Math.round(p * 100) / 100) + ' <span class="muted">(l’erreur est divisée par ' + fmt(Math.round(err / e2 * 100) / 100) + ' quand n double)</span>'; }
+    else order = 'erreur trop petite pour estimer';
+  }
+  const mono = isMonotone();
+  let h = '<dl>' +
+    '<dt>Méthode</dt><dd>' + METHOD_NAMES[S.m] + ', n = ' + n + '</dd>' +
+    '<dt>S' + sub(n) + '</dt><dd class="big">' + fmt(Sn) + '</dd>' +
+    '<dt>Intégrale I</dt><dd>' + fmt(I) + ' <span class="muted">(Simpson, 4000 sous-intervalles)</span></dd>' +
+    (S.exact ? '<dt>Valeur exacte</dt><dd>' + S.exact + '</dd>' : '') +
+    '<dt>Erreur |S' + sub(n) + ' − I|</dt><dd>' + fmt(err) + '</dd>' +
+    '<dt>Exposant de convergence</dt><dd>' + order + '</dd>' +
+    '<dt>Encadrement (n = ' + n + ')</dt><dd>' + fmt(lo) + ' ≤ I ≤ ' + fmt(hi) + '</dd>' +
+    '<dt>Écart sup − inf</dt><dd>' + fmt(width) +
+      (mono ? ' <span class="muted">(f monotone : (b − a)·|f(b) − f(a)| / n = ' + fmt((S.B - S.A) * Math.abs(S.f(S.B) - S.f(S.A)) / n) + ')</span>' : ' <span class="muted">(f non monotone sur [a ; b])</span>') + '</dd>' +
+    '</dl>';
+  $('res').innerHTML = h;
+  const rows = [];
+  for (let k = 1; k <= 512; k *= 2){ const s = sumAt(S.m, k); rows.push('<tr' + (k === n ? ' class="cur"' : '') + '><td>' + k + '</td><td>' + fmt(s) + '</td><td>' + fmt(Math.abs(s - I)) + '</td></tr>'); }
+  $('tb').innerHTML = rows.join('');
+}
+
+/* ---------- Mise à jour et événements ---------- */
+function setExpr(src){
+  try { const f = compileExpr(src); f(0.5); S.f = f; $('exprerr').textContent = ''; $('expr').removeAttribute('aria-invalid'); return true; }
+  catch (e){ $('exprerr').textContent = e.message; $('expr').setAttribute('aria-invalid', 'true'); return false; }
+}
+function syncInputs(){ $('n').value = S.n; $('nn').value = S.n; $('A').value = S.A; $('B').value = S.B; $('method').value = S.m; }
+function update(){ recompute(); renderRes(); drawArea(); drawConv(); }
+function applyPreset(p){
+  if (!p.expr) return;
+  $('expr').value = p.expr; setExpr(p.expr);
+  S.A = p.A; S.B = p.B; S.n = p.n; S.m = p.m; S.exact = p.exact || '';
+  syncInputs(); update();
+}
+const sel = $('preset');
+PRESETS.forEach(p => { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; sel.appendChild(o); });
+sel.addEventListener('change', () => { const p = PRESETS.find(q => q.id === sel.value); if (p && p.expr) applyPreset(p); });
+$('expr').addEventListener('input', () => { sel.value = 'custom'; S.exact = ''; if (setExpr($('expr').value)) update(); });
+['A', 'B'].forEach(id => $(id).addEventListener('input', () => {
+  const v = parseFloat($(id).value); if (!isFinite(v)) return;
+  S[id] = v; sel.value = 'custom'; S.exact = ''; update();
+}));
+$('method').addEventListener('change', () => { S.m = $('method').value; update(); });
+$('n').addEventListener('input', () => { S.n = parseInt($('n').value, 10); $('nn').value = S.n; update(); });
+$('nn').addEventListener('input', () => {
+  let v = parseInt($('nn').value, 10); if (!isFinite(v)) return;
+  S.n = Math.max(1, Math.min(200, v)); $('n').value = S.n; update();
+});
+function stop(){ if (timer){ clearInterval(timer); timer = null; } $('play').textContent = 'Lecture'; }
+$('play').addEventListener('click', () => {
+  if (timer){ stop(); return; }
+  if (S.n >= 200){ S.n = 1; }
+  $('play').textContent = 'Pause';
+  timer = setInterval(() => {
+    if (S.n >= 200){ stop(); return; }
+    S.n = Math.min(200, S.n + Math.max(1, Math.floor(S.n / 15))); syncInputs(); update();
+  }, 380);
+});
+$('dbl').addEventListener('click', () => { stop(); S.n = Math.min(200, S.n * 2); syncInputs(); update(); });
+$('reset').addEventListener('click', () => { stop(); S.n = 1; syncInputs(); update(); });
+
+if (window.ResizeObserver){ const ro = new ResizeObserver(() => { drawArea(); drawConv(); }); ro.observe($('cv')); ro.observe($('cs')); }
+else window.addEventListener('resize', () => { drawArea(); drawConv(); });
+const redraw = () => { drawArea(); drawConv(); };
+if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+new MutationObserver(redraw).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+
+applyPreset(PRESETS[0]);
+})();
+</script>
+</body>
+</html>

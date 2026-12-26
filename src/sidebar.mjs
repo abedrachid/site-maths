@@ -48,6 +48,7 @@ export const sidebar = [
       l('Suites numériques', '/terminale/suites'),
       l('Dénombrement', '/terminale/denombrement'),
       l('Probabilités', '/terminale/probabilites'),
+      l('Aires et intégrales', '/terminale/integrales-aires'),
       l('Nombres complexes', '/terminale/nombres-complexes'),
       l('Problèmes de synthèse', '/terminale/problemes-bacs-blancs'),
     ], false),

@@ -52,6 +52,14 @@ export const canal = {
 export const nouveautes = [
   // ↓↓↓ AJOUTEZ VOS NOUVELLES ENTRÉES ICI ↓↓↓
   {
+    date: '2026-12-26',
+    type: 'document',
+    niveau: 'Terminale SM',
+    titre: 'Nombres complexes — trois QCM interactifs corrigés',
+    lien: '/terminale/nombres-complexes',
+    desc: '3 × 20 questions, note sur 20, corrigé justifié et bilan par notion.',
+  },
+  {
     date: '2026-11-11',
     type: 'document',
     niveau: 'Première SM',

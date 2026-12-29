@@ -49,6 +49,7 @@ export const sidebar = [
       l('Dénombrement', '/terminale/denombrement'),
       l('Probabilités', '/terminale/probabilites'),
       l('Aires et intégrales', '/terminale/integrales-aires'),
+      l('Fonctions définies par une intégrale', '/terminale/fonctions-definies-par-une-integrale'),
       l('Nombres complexes', '/terminale/nombres-complexes'),
       l('Problèmes de synthèse', '/terminale/problemes-bacs-blancs'),
     ], false),

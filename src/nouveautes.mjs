@@ -52,6 +52,14 @@ export const canal = {
 export const nouveautes = [
   // ↓↓↓ AJOUTEZ VOS NOUVELLES ENTRÉES ICI ↓↓↓
   {
+    date: '2026-12-29',
+    type: 'document',
+    niveau: 'Terminale SM',
+    titre: 'Fonctions définies par une intégrale — trois QCM interactifs corrigés',
+    lien: '/terminale/fonctions-definies-par-une-integrale',
+    desc: '3 × 20 questions, note sur 20, corrigé justifié et bilan par étape.',
+  },
+  {
     date: '2026-12-26',
     type: 'document',
     niveau: 'Terminale SM',

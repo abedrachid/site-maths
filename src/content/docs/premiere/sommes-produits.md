@@ -1,6 +1,6 @@
 ---
 title: Les symboles Σ et Π
-description: "Cours complet consultable en ligne — Les symboles Sigma et Pi : notation, règles de calcul, changement d’indice, sommes télescopiques, sommes usuelles, produits (Première Bac SM)."
+description: "Cours complet consultable en ligne — Les symboles Sigma et Pi : notation, règles de calcul, changement d’indice, sommes télescopiques, sommes usuelles, produits (1re Bac SM)."
 sidebar:
   order: 6
 ---
@@ -29,4 +29,4 @@ Notation Σ · Règles de calcul · Changement d'indice · Sommes télescopiques
 ## Pour aller plus loin
 
 - [Ensembles et applications →](/premiere/ensembles-applications)
-- [Retour à la Première Bac SM →](/premiere/)
+- [Retour à la 1re Bac SM →](/premiere/)

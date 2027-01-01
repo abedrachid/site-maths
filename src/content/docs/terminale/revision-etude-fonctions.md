@@ -1,11 +1,11 @@
 ---
 title: "Partie IV — Étude de fonctions"
-description: "Révision 1ère Bac SM — Étude de fonctions : cours, exercices et corrigés consultables en ligne (PDF)."
+description: "Révision 1re Bac SM — Étude de fonctions : cours, exercices et corrigés consultables en ligne (PDF)."
 sidebar:
   order: 4
 ---
 
-**Révision de 1ère Bac SM — Partie IV.** Branches infinies et asymptotes, concavité, points d'inflexion, symétries, périodicité et problèmes de synthèse. Cours, exercices et corrigés sont consultables ci-dessous ou téléchargeables en PDF.
+**Révision de 1re Bac SM — Partie IV.** Branches infinies et asymptotes, concavité, points d'inflexion, symétries, périodicité et problèmes de synthèse. Cours, exercices et corrigés sont consultables ci-dessous ou téléchargeables en PDF.
 
 ## Documents — Étude de fonctions
 
@@ -31,4 +31,4 @@ sidebar:
 - [← Partie III — Dérivation](/terminale/revision-derivation)
 - [Partie V — Neuf exercices originaux →](/terminale/revision-exercices-originaux)
 - [Document complet « Cap sur la Terminale SM » →](/terminale/revision-premiere)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

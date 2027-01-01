@@ -1,6 +1,6 @@
 ---
 title: Probabilités
-description: "Cours, fiche résumé, corrections, QCM et planches consultables en ligne — Probabilités (Terminale SM)."
+description: "Cours, fiche résumé, corrections, QCM et planches consultables en ligne — Probabilités (2e Bac SM)."
 sidebar:
   order: 5
 ---
@@ -72,4 +72,4 @@ Testez vos connaissances, puis validez pour voir votre score.
 ## Pour aller plus loin
 
 - [Le Dénombrement →](/terminale/denombrement)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

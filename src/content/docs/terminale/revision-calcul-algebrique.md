@@ -1,11 +1,11 @@
 ---
 title: "Partie I — Calcul algébrique"
-description: "Révision 1ère Bac SM — Calcul algébrique : cours, exercices et corrigés consultables en ligne (PDF)."
+description: "Révision 1re Bac SM — Calcul algébrique : cours, exercices et corrigés consultables en ligne (PDF)."
 sidebar:
   order: 1
 ---
 
-**Révision de 1ère Bac SM — Partie I.** Binôme de Newton, coefficients binomiaux, sommes classiques, télescopage et factorisations de référence. Cours, exercices et corrigés sont consultables ci-dessous ou téléchargeables en PDF.
+**Révision de 1re Bac SM — Partie I.** Binôme de Newton, coefficients binomiaux, sommes classiques, télescopage et factorisations de référence. Cours, exercices et corrigés sont consultables ci-dessous ou téléchargeables en PDF.
 
 ## Documents — Calcul algébrique
 
@@ -30,4 +30,4 @@ sidebar:
 
 - [Partie II — Calcul des limites →](/terminale/revision-limites)
 - [Document complet « Cap sur la Terminale SM » →](/terminale/revision-premiere)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

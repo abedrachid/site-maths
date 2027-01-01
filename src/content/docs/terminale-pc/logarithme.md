@@ -1,6 +1,6 @@
 ---
 title: Fonction logarithme
-description: "Cours, exercices et corrigés — Fonction logarithme (Terminale PC)."
+description: "Cours, exercices et corrigés — Fonction logarithme (2e Bac PC)."
 sidebar:
   order: 4
 ---
@@ -26,4 +26,4 @@ Les documents du chapitre **Fonction logarithme** sont consultables ci-dessous. 
 
 ---
 
-- [← Retour à la Terminale PC](/terminale-pc/)
+- [← Retour à la 2e Bac PC](/terminale-pc/)

@@ -1,6 +1,6 @@
 ---
 title: Généralités sur les fonctions
-description: "Cours complet, fiches de cours, exercices et problèmes consultables en ligne — Généralités sur les fonctions (Première Bac SM)."
+description: "Cours complet, fiches de cours, exercices et problèmes consultables en ligne — Généralités sur les fonctions (1re Bac SM)."
 sidebar:
   order: 7
 ---
@@ -31,4 +31,4 @@ Domaine de définition · Opérations et composée · Parité et symétries · B
 ## Pour aller plus loin
 
 - [← Les symboles Σ et Π](/premiere/sommes-produits)
-- [Retour à la Première Bac SM →](/premiere/)
+- [Retour à la 1re Bac SM →](/premiere/)

@@ -1,6 +1,6 @@
 ---
 title: Ensembles et applications
-description: "Cours complet consultable en ligne — Ensembles et applications : langage ensembliste, opérations, produit cartésien, injections, surjections, bijections (Première Bac SM)."
+description: "Cours complet consultable en ligne — Ensembles et applications : langage ensembliste, opérations, produit cartésien, injections, surjections, bijections (1re Bac SM)."
 sidebar:
   order: 5
 ---
@@ -33,4 +33,4 @@ Langage des ensembles · Opérations sur les ensembles · Produit cartésien · 
 ## Pour aller plus loin
 
 - [Calcul trigonométrique →](/premiere/calcul-trigonometrique)
-- [Retour à la Première Bac SM →](/premiere/)
+- [Retour à la 1re Bac SM →](/premiere/)

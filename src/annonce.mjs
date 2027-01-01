@@ -24,7 +24,7 @@ export const annonce = {
   emoji: '',
 
   // Texte court affiché dans le bandeau (gardez-le concis).
-  texte: 'Stages intensifs & cours accélérés pendant les vacances — Première SM, Terminale SM & Prépas. Places limitées.',
+  texte: 'Stages intensifs & cours accélérés pendant les vacances — 1re Bac SM, 2e Bac SM & Prépas. Places limitées.',
 
   // Bouton du bandeau → renvoie vers la page détaillée.
   lienTexte: 'Voir les dates & s’inscrire',

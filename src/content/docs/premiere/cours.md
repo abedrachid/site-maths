@@ -1,5 +1,5 @@
 ---
-title: Cours et Séries - Première SM
+title: Cours et Séries - 1re Bac SM
 description: Cours complets et séries d'exercices de Dénombrement et d'Arithmétique.
 ---
 

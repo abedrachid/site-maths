@@ -1,6 +1,6 @@
 ---
 title: Dérivabilité 
-description: "Cours, exercices, corrections, fiche de révision, QCM et planches consultables en ligne — Dérivabilité (Terminale SM)."
+description: "Cours, exercices, corrections, fiche de révision, QCM et planches consultables en ligne — Dérivabilité (2e Bac SM)."
 sidebar:
   order: 2
 ---
@@ -41,7 +41,7 @@ Teste tes connaissances avec le **QCM interactif** du chapitre : **21 questions 
 
 <a class="qcm-launch" href="/qcm-derivabilite.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.55em;margin:.6rem 0;padding:.85em 1.5em;background:#1B3A6B;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;border-bottom:3px solid #C8932B;box-shadow:0 6px 18px rgba(27,58,107,.28);">▶ Lancer le QCM — 21 questions corrigées</a>
 
-Pour aller plus loin, un **QCM d'approfondissement** au niveau plus exigeant (21 questions difficiles, corrigées, toujours au programme Terminale SM) :
+Pour aller plus loin, un **QCM d'approfondissement** au niveau plus exigeant (21 questions difficiles, corrigées, toujours au programme 2e Bac SM) :
 
 <a class="qcm-launch" href="/qcm-derivabilite-approfondi.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.55em;margin:.6rem 0;padding:.85em 1.5em;background:#0C2340;color:#fff;font-weight:700;text-decoration:none;border-radius:10px;border-bottom:3px solid #C9554A;box-shadow:0 6px 18px rgba(12,35,64,.3);">QCM d'approfondissement — niveau supérieur</a>
 
@@ -55,4 +55,4 @@ Cours, exercices du cours, corrections, fiche de révision, QCM (PDF) et les **3
 
 - [Limites et continuité →](/terminale/limites)
 - [Primitives →](/terminale/primitives)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

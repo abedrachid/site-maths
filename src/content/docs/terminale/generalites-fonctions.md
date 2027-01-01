@@ -1,6 +1,6 @@
 ---
 title: Généralités sur les fonctions
-description: "Fiches de cours consultables en ligne — Généralités sur les fonctions (Terminale SM)."
+description: "Fiches de cours consultables en ligne — Généralités sur les fonctions (2e Bac SM)."
 sidebar:
   order: 1
 ---
@@ -26,4 +26,4 @@ Tous les documents du chapitre **Généralités sur les fonctions** sont consult
 
 - [Limites et continuité →](/terminale/limites)
 - [Révision : étude de fonctions →](/terminale/revision-etude-fonctions)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

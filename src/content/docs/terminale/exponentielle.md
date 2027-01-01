@@ -1,6 +1,6 @@
 ---
 title: Fonction exponentielle
-description: "Cours, fiche résumé, QCM, exercices et problèmes consultables en ligne — Fonction exponentielle (Terminale SM)."
+description: "Cours, fiche résumé, QCM, exercices et problèmes consultables en ligne — Fonction exponentielle (2e Bac SM)."
 sidebar:
   order: 7
 ---
@@ -48,4 +48,4 @@ L'onglet **Chapitre complet** (35 pages) réunit le cours, la fiche, le QCM de 2
 - [Dérivabilité →](/terminale/derivabilite)
 - [Primitives →](/terminale/primitives)
 - [← Fonction logarithme](/terminale/logarithme)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

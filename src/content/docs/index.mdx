@@ -1,6 +1,6 @@
 ---
 title: MathsElites
-description: Plateforme d'accompagnement mathématiques — Terminale SM, Première Bac SM, Classes Prépas — Maroc.
+description: Plateforme d'accompagnement mathématiques — 2e Bac SM, 1re Bac SM, Classes Prépas — Maroc.
 template: splash
 hero:
   tagline: ''
@@ -17,16 +17,16 @@ import HeroFormulas from '../../components/HeroFormulas.astro';
 import DefiAccueil from '../../components/DefiAccueil.astro';
 
 export const niveaux = [
-  { tag: 'Première Bac SM', titre: 'Les bases solides', href: '/premiere/', lvl: '#4f8fd6',
-    texte: 'Tout le programme, pour aborder la Terminale et les Prépas avec aisance.',
+  { tag: '1re Bac SM', titre: 'Les bases solides', href: '/premiere/', lvl: '#4f8fd6',
+    texte: 'Tout le programme, pour aborder la 2e Bac et les Prépas avec aisance.',
     points: ['Cours & exercices corrigés', 'DS, DM & examens blancs', 'Dénombrement & arithmétique'] },
-  { tag: 'Terminale SM', titre: 'Préparer le Baccalauréat', href: '/terminale/', lvl: '#c9a227',
+  { tag: '2e Bac SM', titre: 'Préparer le Baccalauréat', href: '/terminale/', lvl: '#c9a227',
     texte: 'Le programme complet, avec une préparation directe au Bac Sciences Mathématiques.',
     points: ['Limites, dérivabilité, primitives', 'Probabilités & dénombrement', 'Bacs blancs & examens nationaux'] },
   { tag: 'Classes Prépas', titre: 'MPSI · MP · PCSI · PC', href: '/prepas/', lvl: '#2a9d8f',
     texte: 'Algèbre, analyse et probabilités, au niveau des concours.',
     points: ['Cours MPSI / MP / PCSI / PC', 'DS, DM & examens blancs', 'Concours CNC, ENS, Mines…'] },
-  { tag: 'Terminale PC', titre: 'Maths pour le Bac PC', href: '/terminale-pc/', lvl: '#b9805a',
+  { tag: '2e Bac PC', titre: 'Maths pour le Bac PC', href: '/terminale-pc/', lvl: '#b9805a',
     texte: 'Le programme de mathématiques du Bac Sciences Physiques.',
     points: ['Analyse, log, exp, intégrales', 'Complexes & probabilités', 'Cours & exercices corrigés'] },
 ];
@@ -46,12 +46,12 @@ export const archives = [
 ];
 
 export const videos = [
-  { href: '/terminale/rolle-taf#video-rolle', img: '/videos/rolle-poster.jpg', alt: 'Aperçu — Théorème de Rolle en animation', tag: 'Terminale SM · Dérivabilité', t: 'Le théorème de Rolle', p: 'Les trois conditions du théorème et le point où la tangente devient horizontale.' },
-  { href: '/terminale/rolle-taf#video-taf', img: '/videos/taf-poster.jpg', alt: 'Aperçu — Théorème des accroissements finis en animation', tag: 'Terminale SM · Dérivabilité', t: 'Les accroissements finis (T.A.F)', p: 'La corde et la tangente parallèles : le point c où f′(c) égale la pente moyenne.' },
-  { href: '/terminale/rolle-taf#video-taf-demo', img: '/videos/taf-demonstration-poster.jpg', alt: 'Aperçu — Idée de la démonstration du T.A.F', tag: 'Terminale SM · Dérivabilité', t: 'Idée de la démonstration du T.A.F', p: 'Comment se ramener au théorème de Rolle en soustrayant la corde à la fonction.' },
-  { href: '/terminale/limites#video-tvi', img: '/videos/tvi-extrema-poster.jpg', alt: 'Aperçu — Théorème des valeurs intermédiaires en animation', tag: 'Terminale SM · Limites et continuité', t: 'Le théorème des valeurs intermédiaires', p: 'L’énoncé du T.V.I : f continue sur [a, b] atteint toute valeur k comprise entre f(a) et f(b).' },
-  { href: '/terminale/limites#video-tvi-solutions', img: '/videos/tvi-multisolutions-poster.jpg', alt: 'Aperçu — Combien de solutions pour f(x) = k', tag: 'Terminale SM · Limites et continuité', t: 'T.V.I : combien de solutions ?', p: 'Dénombrer les solutions de f(x) = k selon la position de k par rapport aux extrema.' },
-  { href: '/terminale/limites#video-image-segment', img: '/videos/image-segment-poster.jpg', alt: 'Aperçu — Image d’un segment par une fonction continue', tag: 'Terminale SM · Limites et continuité', t: 'L’image d’un segment', p: 'L’image d’un segment [a, b] par une fonction continue est le segment [m, M].' },
+  { href: '/terminale/rolle-taf#video-rolle', img: '/videos/rolle-poster.jpg', alt: 'Aperçu — Théorème de Rolle en animation', tag: '2e Bac SM · Dérivabilité', t: 'Le théorème de Rolle', p: 'Les trois conditions du théorème et le point où la tangente devient horizontale.' },
+  { href: '/terminale/rolle-taf#video-taf', img: '/videos/taf-poster.jpg', alt: 'Aperçu — Théorème des accroissements finis en animation', tag: '2e Bac SM · Dérivabilité', t: 'Les accroissements finis (T.A.F)', p: 'La corde et la tangente parallèles : le point c où f′(c) égale la pente moyenne.' },
+  { href: '/terminale/rolle-taf#video-taf-demo', img: '/videos/taf-demonstration-poster.jpg', alt: 'Aperçu — Idée de la démonstration du T.A.F', tag: '2e Bac SM · Dérivabilité', t: 'Idée de la démonstration du T.A.F', p: 'Comment se ramener au théorème de Rolle en soustrayant la corde à la fonction.' },
+  { href: '/terminale/limites#video-tvi', img: '/videos/tvi-extrema-poster.jpg', alt: 'Aperçu — Théorème des valeurs intermédiaires en animation', tag: '2e Bac SM · Limites et continuité', t: 'Le théorème des valeurs intermédiaires', p: 'L’énoncé du T.V.I : f continue sur [a, b] atteint toute valeur k comprise entre f(a) et f(b).' },
+  { href: '/terminale/limites#video-tvi-solutions', img: '/videos/tvi-multisolutions-poster.jpg', alt: 'Aperçu — Combien de solutions pour f(x) = k', tag: '2e Bac SM · Limites et continuité', t: 'T.V.I : combien de solutions ?', p: 'Dénombrer les solutions de f(x) = k selon la position de k par rapport aux extrema.' },
+  { href: '/terminale/limites#video-image-segment', img: '/videos/image-segment-poster.jpg', alt: 'Aperçu — Image d’un segment par une fonction continue', tag: '2e Bac SM · Limites et continuité', t: 'L’image d’un segment', p: 'L’image d’un segment [a, b] par une fonction continue est le segment [m, M].' },
 ];
 
 export const ressources = [
@@ -63,12 +63,12 @@ export const ressources = [
 
 {/* statut : 'done' = Complet · 'wip' = En cours · 'soon' = Bientôt — ajustez librement */}
 export const chapitres = [
-  { niveau: 'Terminale SM', titre: 'Limites et continuité', sous: 'Cours PDF · planches · QCM', href: '/terminale/limites', lvl: '#c9a227', statut: 'wip' },
-  { niveau: 'Terminale SM', titre: 'Dérivabilité — Rolle, T.A.F, I.A.F', sous: 'Cours complet · exercices corrigés', href: '/terminale/derivabilite', lvl: '#c9a227', statut: 'done' },
-  { niveau: 'Terminale SM', titre: 'Primitives', sous: 'Cours complet · exercices corrigés', href: '/terminale/primitives', lvl: '#c9a227', statut: 'soon' },
-  { niveau: 'Terminale SM', titre: 'Probabilités', sous: 'Conditionnelles · variables aléatoires', href: '/terminale/probabilites', lvl: '#c9a227', statut: 'soon' },
-  { niveau: 'Première Bac SM', titre: 'Dénombrement', sous: 'Cours · 3 séries d’exercices', href: '/premiere/denombrement', lvl: '#4f8fd6', statut: 'wip' },
-  { niveau: 'Première Bac SM', titre: 'Arithmétique', sous: 'Divisibilité · PGCD · congruences', href: '/premiere/arithmetique', lvl: '#4f8fd6', statut: 'wip' },
+  { niveau: '2e Bac SM', titre: 'Limites et continuité', sous: 'Cours PDF · planches · QCM', href: '/terminale/limites', lvl: '#c9a227', statut: 'wip' },
+  { niveau: '2e Bac SM', titre: 'Dérivabilité — Rolle, T.A.F, I.A.F', sous: 'Cours complet · exercices corrigés', href: '/terminale/derivabilite', lvl: '#c9a227', statut: 'done' },
+  { niveau: '2e Bac SM', titre: 'Primitives', sous: 'Cours complet · exercices corrigés', href: '/terminale/primitives', lvl: '#c9a227', statut: 'soon' },
+  { niveau: '2e Bac SM', titre: 'Probabilités', sous: 'Conditionnelles · variables aléatoires', href: '/terminale/probabilites', lvl: '#c9a227', statut: 'soon' },
+  { niveau: '1re Bac SM', titre: 'Dénombrement', sous: 'Cours · 3 séries d’exercices', href: '/premiere/denombrement', lvl: '#4f8fd6', statut: 'wip' },
+  { niveau: '1re Bac SM', titre: 'Arithmétique', sous: 'Divisibilité · PGCD · congruences', href: '/premiere/arithmetique', lvl: '#4f8fd6', statut: 'wip' },
 ];
 
 export const badges = { done: ['me-badge me-badge--done', 'Complet'], wip: ['me-badge me-badge--wip', 'En cours'], soon: ['me-badge me-badge--soon', 'Bientôt'] };
@@ -78,7 +78,7 @@ export const badges = { done: ['me-badge me-badge--done', 'Complet'], wip: ['me-
   <div class="me-hero__inner">
     <p class="me-eyebrow">Plateforme de Mathématiques&nbsp;: Programmes Maroc</p>
     <h1>Maths<em>Elites</em></h1>
-    <p class="me-lead">Cours rigoureux, exercices corrigés, sujets d’examen et vidéos de maths — de la Première Bac SM aux Classes Prépas. <strong>Chaque problème a au moins une solution.</strong></p>
+    <p class="me-lead">Cours rigoureux, exercices corrigés, sujets d’examen et vidéos de maths — de la 1re Bac SM aux Classes Prépas. <strong>Chaque problème a au moins une solution.</strong></p>
     <div class="me-actions">
       <a href="#niveaux" class="me-btn me-btn-primary">Choisir mon niveau</a>
       <a href="/devoirs-surveilles" class="me-btn me-btn-ghost">Devoirs &amp; examens</a>

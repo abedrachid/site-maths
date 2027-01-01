@@ -1,11 +1,11 @@
 ---
 title: Fonctions définies par une intégrale
-description: "Trois QCM interactifs corrigés — Fonctions définies par une intégrale (Terminale SM) : domaine, dérivabilité, bornes variables, prolongement, encadrements et limites."
+description: "Trois QCM interactifs corrigés — Fonctions définies par une intégrale (2e Bac SM) : domaine, dérivabilité, bornes variables, prolongement, encadrements et limites."
 sidebar:
   order: 14
 ---
 
-Chapitre « Fonctions définies par une intégrale » (Terminale Sciences Mathématiques) : domaine de définition, continuité et dérivabilité, variations, bornes variables, prolongement, encadrements et limites, études complètes.
+Chapitre « Fonctions définies par une intégrale » (2e Bac Sciences Mathématiques) : domaine de définition, continuité et dérivabilité, variations, bornes variables, prolongement, encadrements et limites, études complètes.
 
 <div id="qcm" style="scroll-margin-top:5rem;"></div>
 
@@ -33,6 +33,6 @@ Le cours, les exercices et les capsules vidéo de ce chapitre seront ajoutés pr
 
 ## Pour aller plus loin
 
-- [Aires et intégrales →](/terminale/integrales-aires)
+- [Calcul intégral →](/terminale/calcul-integral)
 - [Primitives →](/terminale/primitives)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

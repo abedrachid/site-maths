@@ -1,6 +1,6 @@
 ---
 title: Théorèmes de Rolle, T.A.F et I.A.F
-description: "Cours, exercices, corrections, fiche de révision et QCM consultables en ligne — Rolle, T.A.F et I.A.F (Terminale SM)."
+description: "Cours, exercices, corrections, fiche de révision et QCM consultables en ligne — Rolle, T.A.F et I.A.F (2e Bac SM)."
 sidebar:
   order: 3
 ---
@@ -219,4 +219,4 @@ Cours, corrections du cours, fiche de révision, QCM (PDF et interactif), exerci
 
 - [Dérivabilité →](/terminale/derivabilite)
 - [Primitives →](/terminale/primitives)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

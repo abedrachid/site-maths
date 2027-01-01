@@ -1,6 +1,6 @@
 ---
 title: Dénombrement et probabilités
-description: "Cours, exercices et corrigés — Dénombrement et probabilités (Terminale PC)."
+description: "Cours, exercices et corrigés — Dénombrement et probabilités (2e Bac PC)."
 sidebar:
   order: 9
 ---
@@ -26,4 +26,4 @@ Les documents du chapitre **Dénombrement et probabilités** sont consultables c
 
 ---
 
-- [← Retour à la Terminale PC](/terminale-pc/)
+- [← Retour à la 2e Bac PC](/terminale-pc/)

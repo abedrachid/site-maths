@@ -1,11 +1,11 @@
 ---
 title: "Partie II — Calcul des limites"
-description: "Révision 1ère Bac SM — Calcul des limites : cours, exercices et corrigés consultables en ligne (PDF)."
+description: "Révision 1re Bac SM — Calcul des limites : cours, exercices et corrigés consultables en ligne (PDF)."
 sidebar:
   order: 2
 ---
 
-**Révision de 1ère Bac SM — Partie II.** Formes indéterminées, quantité conjuguée, limites trigonométriques, encadrements et partie entière — avec une série de 30 limites supplémentaires. Cours, exercices et corrigés sont consultables ci-dessous ou téléchargeables en PDF.
+**Révision de 1re Bac SM — Partie II.** Formes indéterminées, quantité conjuguée, limites trigonométriques, encadrements et partie entière — avec une série de 30 limites supplémentaires. Cours, exercices et corrigés sont consultables ci-dessous ou téléchargeables en PDF.
 
 ## Documents — Calcul des limites
 
@@ -31,4 +31,4 @@ sidebar:
 - [← Partie I — Calcul algébrique](/terminale/revision-calcul-algebrique)
 - [Partie III — Dérivation →](/terminale/revision-derivation)
 - [Document complet « Cap sur la Terminale SM » →](/terminale/revision-premiere)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

@@ -1,6 +1,6 @@
 ---
 title: Problèmes de synthèse
-description: "Problèmes de synthèse — Terminale Sciences Mathématiques : sujets et corrigés consultables en ligne."
+description: "Problèmes de synthèse — 2e Bac Sciences Mathématiques : sujets et corrigés consultables en ligne."
 sidebar:
   order: 12
 ---

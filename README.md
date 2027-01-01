@@ -1,6 +1,6 @@
 # MathsElites
 
-Plateforme d'accompagnement en **mathématiques** pour la **Première Bac SM**, la **Terminale Sciences Maths** et les **Classes Prépas** (MPSI/MP, PCSI/PC) — programme marocain.
+Plateforme d'accompagnement en **mathématiques** pour la **1re Bac SM**, la **2e Bac Sciences Maths** et les **Classes Prépas** (MPSI/MP, PCSI/PC) — programme marocain.
 
 Site construit avec [Astro](https://astro.build) + [Starlight](https://starlight.astro.build), avec rendu des formules mathématiques via **KaTeX** (`remark-math` + `rehype-katex`).
 
@@ -30,8 +30,8 @@ public/            Fichiers statiques servis tels quels (PDF, favicon…)
   └── pdf/         Cours, DS, DM, examens et sujets (organisés par niveau)
 src/
   ├── content/docs/  Pages du site (Markdown / MDX) — une route par fichier
-  │   ├── premiere/  Première Bac SM
-  │   ├── terminale/ Terminale Sciences Maths
+  │   ├── premiere/  1re Bac SM
+  │   ├── terminale/ 2e Bac Sciences Maths
   │   └── prepas/    Classes Prépas
   ├── pages/404.astro     Page d'erreur personnalisée
   ├── styles/custom.css   Thème + composants pédagogiques réutilisables
@@ -58,6 +58,10 @@ Types disponibles : `note` (bleu), `tip` (vert), `caution` (jaune), `danger` (ro
 Les tableaux Markdown affichent aussi les formules dans leurs cellules.
 
 ## 📎 Ressources PDF
+
+Au moment du build, `scripts/masquer-documents-absents.mjs` retire les onglets
+dont le PDF n'existe pas dans `public/`. L'onglet apparaît de lui-même dès que
+le fichier est déposé à l'adresse prévue (`npm run dev` affiche tous les onglets).
 
 Déposez vos fichiers dans `public/pdf/<niveau>/…` ; ils sont accessibles à
 l'URL correspondante (ex. `public/pdf/terminale/ds1-2025.pdf` →

@@ -1,11 +1,11 @@
 ---
 title: "Partie III — Dérivation"
-description: "Révision 1ère Bac SM — Dérivation : cours, exercices et corrigés consultables en ligne (PDF)."
+description: "Révision 1re Bac SM — Dérivation : cours, exercices et corrigés consultables en ligne (PDF)."
 sidebar:
   order: 3
 ---
 
-**Révision de 1ère Bac SM — Partie III.** Nombre dérivé et tangente, formulaire complet, dérivées successives et applications (inégalités, extremums). Cours, exercices et corrigés sont consultables ci-dessous ou téléchargeables en PDF.
+**Révision de 1re Bac SM — Partie III.** Nombre dérivé et tangente, formulaire complet, dérivées successives et applications (inégalités, extremums). Cours, exercices et corrigés sont consultables ci-dessous ou téléchargeables en PDF.
 
 ## Documents — Dérivation
 
@@ -31,4 +31,4 @@ sidebar:
 - [← Partie II — Calcul des limites](/terminale/revision-limites)
 - [Partie IV — Étude de fonctions →](/terminale/revision-etude-fonctions)
 - [Document complet « Cap sur la Terminale SM » →](/terminale/revision-premiere)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

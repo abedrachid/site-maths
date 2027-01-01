@@ -1,6 +1,6 @@
 ---
 title: Limites et continuité
-description: "Cours interactif, fiche résumé, séries d'exercices et QCM corrigé — Limites et continuité (Terminale PC)."
+description: "Cours interactif, fiche résumé, séries d'exercices et QCM corrigé — Limites et continuité (2e Bac PC)."
 sidebar:
   order: 1
 ---
@@ -33,9 +33,9 @@ Le **cours complet** (limites, formes indéterminées, continuité, T.V.I, bijec
     <span class="doc-current">Fiche résumé</span>
     <a class="doc-download" href="/pdf/terminale-pc/limites-continuite/fiche-resume.pdf" download>⬇️ Télécharger ce document</a>
   </div>
-  <iframe class="doc-frame" src="/pdf/terminale-pc/limites-continuite/fiche-resume.pdf" title="Document — Limites et continuité (Terminale PC)"></iframe>
+  <iframe class="doc-frame" src="/pdf/terminale-pc/limites-continuite/fiche-resume.pdf" title="Document — Limites et continuité (2e Bac PC)"></iframe>
 </div>
 
 ---
 
-- [← Retour à la Terminale PC](/terminale-pc/)
+- [← Retour à la 2e Bac PC](/terminale-pc/)

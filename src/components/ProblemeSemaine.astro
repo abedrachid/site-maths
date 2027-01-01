@@ -11,8 +11,8 @@ import terminaleData from '../data/problemes-terminale.json';
 
 const { banque = 'premiere' } = Astro.props;
 const BANQUES = {
-  premiere:  { data: premiereData,  label: 'Première Bac SM' },
-  terminale: { data: terminaleData, label: 'Terminale SM' },
+  premiere:  { data: premiereData,  label: '1re Bac SM' },
+  terminale: { data: terminaleData, label: '2e Bac SM' },
 };
 const conf = BANQUES[banque] || BANQUES.premiere;
 const problemes = conf.data;

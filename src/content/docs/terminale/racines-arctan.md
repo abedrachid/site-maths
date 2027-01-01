@@ -1,11 +1,11 @@
 ---
 title: "Racines n-ièmes et Arctangente"
-description: "Racines n-ièmes et Arctangente — cours approfondi, fiche résumé, QCM, exercices et problèmes corrigés (PDF). Fonctions réciproques, Terminale Sciences Mathématiques, 2026/2027."
+description: "Racines n-ièmes et Arctangente — cours approfondi, fiche résumé, QCM, exercices et problèmes corrigés (PDF). Fonctions réciproques, 2e Bac Sciences Mathématiques, 2026/2027."
 sidebar:
   order: 1
 ---
 
-**Chapitre du programme — Fonctions réciproques** (Terminale SM, 2026/2027). Théorie des fonctions réciproques (théorème de la bijection, symétrie des courbes, dérivée de la réciproque), puis deux applications majeures : les **racines n-ièmes** et puissances réelles, et la fonction **arctangente** (formules d'addition, sommes télescopiques, formule de Machin).
+**Chapitre du programme — Fonctions réciproques** (2e Bac SM, 2026/2027). Théorie des fonctions réciproques (théorème de la bijection, symétrie des courbes, dérivée de la réciproque), puis deux applications majeures : les **racines n-ièmes** et puissances réelles, et la fonction **arctangente** (formules d'addition, sommes télescopiques, formule de Machin).
 
 Cours, fiche résumé, QCM et exercices sont consultables séparément ci-dessous, ou réunis dans le chapitre complet (23 pages).
 
@@ -36,4 +36,4 @@ Le chapitre est proposé **en 4 parties** (cours, fiche résumé, QCM de 21 ques
 - [Limites et continuité →](/terminale/limites)
 - [QCM de révision n°2 (chapitres 1–2, sujets A et B corrigés) →](/terminale/limites#qcm)
 - [Devoirs surveillés d'entraînement →](/devoirs-surveilles?niveau=terminale)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

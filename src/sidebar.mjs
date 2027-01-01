@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
-   MATHSELITES — Navigation latérale (4 entrées principales)
+   MATHSELITES — Navigation latérale (5 entrées principales)
    ---------------------------------------------------------------
-   Première Bac SM · Terminale · Classes Prépas · Ressources.
+   Tronc commun · 1re Bac SM · 2e Bac · Classes Prépas · Ressources.
    Un seul lien par chapitre : les documents du chapitre (cours, fiche,
    séries, corrigés, QCM) sont dans les onglets de la page du chapitre.
    Pour ajouter un chapitre : ajouter UNE ligne dans la liste du niveau.
@@ -11,7 +11,11 @@ const l = (label, link) => ({ label, link });
 const g = (label, items, collapsed = true) => ({ label, collapsed, items });
 
 export const sidebar = [
-  g('Première Bac SM', [
+  g('Tronc commun scientifique', [
+    l('Présentation', '/tronc-commun/'),
+  ]),
+
+  g('1re Bac SM', [
     l('Présentation', '/premiere/'),
     l('Problème de la semaine', '/premiere/probleme-de-la-semaine'),
     l('Logique et raisonnement', '/premiere/logique'),
@@ -23,11 +27,11 @@ export const sidebar = [
     l('Généralités sur les fonctions', '/premiere/generalites-fonctions'),
   ], false),
 
-  g('Terminale', [
-    g('Terminale Sciences Maths', [
+  g('2e Bac', [
+    g('2e Bac Sciences Maths', [
       l('Présentation', '/terminale/'),
       l('Problème de la semaine', '/terminale/probleme-de-la-semaine'),
-      g('Révision de Première', [
+      g('Révision de 1re Bac', [
         l('Vue d’ensemble', '/terminale/revision-premiere'),
         l('I · Calcul algébrique', '/terminale/revision-calcul-algebrique'),
         l('II · Calcul des limites', '/terminale/revision-limites'),
@@ -48,12 +52,12 @@ export const sidebar = [
       l('Suites numériques', '/terminale/suites'),
       l('Dénombrement', '/terminale/denombrement'),
       l('Probabilités', '/terminale/probabilites'),
-      l('Aires et intégrales', '/terminale/integrales-aires'),
+      l('Calcul intégral', '/terminale/calcul-integral'),
       l('Fonctions définies par une intégrale', '/terminale/fonctions-definies-par-une-integrale'),
       l('Nombres complexes', '/terminale/nombres-complexes'),
       l('Problèmes de synthèse', '/terminale/problemes-bacs-blancs'),
     ], false),
-    g('Terminale PC', [
+    g('2e Bac PC', [
       l('Présentation', '/terminale-pc/'),
       l('Limites et continuité', '/terminale-pc/limites-continuite'),
       l('Dérivabilité et étude de fonctions', '/terminale-pc/derivabilite-etude-fonctions'),
@@ -102,8 +106,8 @@ export const sidebar = [
     ]),
     g('Stages et cours accélérés', [
       l('Vue d’ensemble', '/stages'),
-      l('Première Bac SM', '/stages/premiere-sm'),
-      l('Terminale SM', '/stages/terminale-sm'),
+      l('1re Bac SM', '/stages/premiere-sm'),
+      l('2e Bac SM', '/stages/terminale-sm'),
       l('Prépas MPSI', '/stages/mpsi'),
     ]),
     l('Problème de la semaine', '/probleme-de-la-semaine'),

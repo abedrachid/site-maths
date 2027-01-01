@@ -1,6 +1,6 @@
 ---
 title: Nombres complexes
-description: "Cours, exercices et corrigés — Nombres complexes (Terminale PC)."
+description: "Cours, exercices et corrigés — Nombres complexes (2e Bac PC)."
 sidebar:
   order: 8
 ---
@@ -26,4 +26,4 @@ Les documents du chapitre **Nombres complexes** sont consultables ci-dessous. Cl
 
 ---
 
-- [← Retour à la Terminale PC](/terminale-pc/)
+- [← Retour à la 2e Bac PC](/terminale-pc/)

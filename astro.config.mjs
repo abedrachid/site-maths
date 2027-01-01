@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { sidebar } from './src/sidebar.mjs';
+import { masquerDocumentsAbsents } from './scripts/masquer-documents-absents.mjs';
 
 // URL de production — changez SITE dans votre plateforme d'hébergement
 // (Netlify / Vercel / GitHub Pages) ou ici pour votre domaine définitif.
@@ -16,6 +17,7 @@ export default defineConfig({
   // Anciennes pages de devoirs → nouveaux espaces « Devoirs & Examens »
   // (les liens déjà partagés aux élèves continuent de fonctionner).
   redirects: {
+    '/terminale/integrales-aires': '/terminale/calcul-integral',
     '/premiere/ds': '/devoirs-surveilles?niveau=premiere',
     '/premiere/dm': '/devoirs-maison?niveau=premiere',
     '/premiere/examens-blancs': '/examens-blancs?niveau=premiere',
@@ -32,10 +34,13 @@ export default defineConfig({
   },
   // Génère automatiquement un sitemap.xml (référencement Google).
   integrations: [
+    // Retire du site construit les onglets PDF dont le fichier n'existe pas
+    // (à placer avant Starlight, qui indexe ensuite les pages).
+    masquerDocumentsAbsents(),
     starlight({
       title: 'MathsElites',
       description:
-        "Plateforme marocaine d'accompagnement en mathématiques : cours, exercices corrigés, DS, DM, examens blancs et sujets de Bac pour la Première Bac SM, la Terminale Sciences Maths et les Classes Prépas.",
+        "Plateforme marocaine d'accompagnement en mathématiques : cours, exercices corrigés, DS, DM, examens blancs et sujets de Bac pour la 1re Bac SM, la 2e Bac Sciences Maths et les Classes Prépas.",
       // Remplace le pied de page par défaut par notre version qui ajoute
       // le lien « Signaler une erreur » (WhatsApp) sous les pages de chapitre.
       components: {
@@ -79,7 +84,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             property: 'og:image:alt',
-            content: 'MathsElites — cours, exercices corrigés et examens de mathématiques (Première Bac SM, Terminale SM, Prépas).',
+            content: 'MathsElites — cours, exercices corrigés et examens de mathématiques (1re Bac SM, 2e Bac SM, Prépas).',
           },
         },
         {
@@ -194,7 +199,7 @@ export default defineConfig({
         './src/styles/me-home.css',
         './src/styles/me-chapitres.css',
       ],
-      // Navigation : voir src/sidebar.mjs (4 entrées principales)
+      // Navigation : voir src/sidebar.mjs (5 entrées principales)
       sidebar,
     }),
     // Sitemap enrichi : lastmod (date du build), changefreq et priority.
@@ -214,7 +219,7 @@ export default defineConfig({
           item.changefreq = 'weekly';
         }
         // Pages de présentation d'un niveau (/premiere/, /terminale/, /prepas/)
-        else if (/^\/(premiere|terminale|prepas)\/$/.test(path)) {
+        else if (/^\/(tronc-commun|premiere|terminale|prepas)\/$/.test(path)) {
           item.priority = 0.9;
           item.changefreq = 'weekly';
         }

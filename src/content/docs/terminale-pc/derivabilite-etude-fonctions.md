@@ -1,6 +1,6 @@
 ---
 title: Dérivabilité et étude de fonctions
-description: "Cours, exercices et corrigés — Dérivabilité et étude de fonctions (Terminale PC)."
+description: "Cours, exercices et corrigés — Dérivabilité et étude de fonctions (2e Bac PC)."
 sidebar:
   order: 2
 ---
@@ -26,4 +26,4 @@ Les documents du chapitre **Dérivabilité et étude de fonctions** sont consult
 
 ---
 
-- [← Retour à la Terminale PC](/terminale-pc/)
+- [← Retour à la 2e Bac PC](/terminale-pc/)

@@ -1,18 +1,18 @@
 ---
-title: Terminale PC
-description: Cours en PDF, séries d'exercices et corrigés pour la Terminale PC — Baccalauréat Sciences Physiques (Maroc).
+title: 2e Bac PC
+description: Cours en PDF, séries d'exercices et corrigés pour la 2e Bac PC — Baccalauréat Sciences Physiques (Maroc).
 ---
 
 <div style="margin:.5rem 0 2rem;padding:1.6rem 1.8rem;border-radius:16px;background:linear-gradient(135deg,#5c4a16,#B3922E);color:white;">
   <p style="margin:0 0 .4rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#f0e4c0;">Baccalauréat Sciences Physiques</p>
-  <h2 style="font-family:var(--me-font-display);font-weight:600;font-size:1.5rem;margin:0 0 .5rem;border:none;color:white;">Terminale PC</h2>
+  <h2 style="font-family:var(--me-font-display);font-weight:600;font-size:1.5rem;margin:0 0 .5rem;border:none;color:white;">2e Bac PC</h2>
   <p style="margin:0;color:#fbf3dd;font-size:.95rem;line-height:1.6;max-width:560px;">Chaque chapitre réunit son <strong style="color:#fff;">cours en PDF</strong> et ses <strong style="color:#fff;">séries d'exercices corrigées</strong>. Choisissez un chapitre pour commencer.</p>
 </div>
 
 <div class="me-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;justify-content:space-between;margin:0 0 1.75rem;padding:1.2rem 1.4rem;border:1px solid var(--sl-color-gray-5);border-left:4px solid #B3922E;border-radius:12px;background:var(--sl-color-black);">
   <div style="flex:1;min-width:220px;">
     <p style="margin:0 0 .3rem;font-size:.72rem;font-weight:700;color:#B3922E;letter-spacing:.05em;">À LIRE EN PREMIER — EXAMEN NATIONAL</p>
-    <p style="margin:0 0 .2rem;font-size:1rem;font-weight:600;color:var(--sl-color-white);">La rédaction obligatoire en Terminale Sciences Expérimentales (PC & SVT)</p>
+    <p style="margin:0 0 .2rem;font-size:1rem;font-weight:600;color:var(--sl-color-white);">La rédaction obligatoire en 2e Bac Sciences Expérimentales (PC & SVT)</p>
     <p style="margin:0;font-size:.82rem;color:var(--sl-color-gray-3);">Ce qu'il faut impérativement écrire, chapitre par chapitre, pour obtenir la totalité des points — d'après le cadre de référence de l'examen national (PDF).</p>
   </div>
   <div style="display:flex;gap:.5rem;flex-wrap:wrap;flex-shrink:0;">

@@ -1,11 +1,11 @@
 ---
 title: À propos
-description: MathsElites — la mission, l'approche pédagogique et l'enseignant derrière la plateforme de mathématiques (Première Bac SM, Terminale SM, Prépas).
+description: MathsElites — la mission, l'approche pédagogique et l'enseignant derrière la plateforme de mathématiques (1re Bac SM, 2e Bac SM, Prépas).
 ---
 
 ## L'auteur
 
-**R. Abed** est professeur agrégé de mathématiques. Il enseigne en classes préparatoires (MPSI / MP) et en Terminale Sciences Mathématiques, et conçoit MathsElites pour accompagner les élèves marocains de la **Première Bac SM**, de la **Terminale Sciences Mathématiques** et des **Classes Préparatoires**.
+**R. Abed** est professeur agrégé de mathématiques. Il enseigne en classes préparatoires (MPSI / MP) et en 2e Bac Sciences Mathématiques, et conçoit MathsElites pour accompagner les élèves marocains de la **1re Bac SM**, de la **2e Bac Sciences Mathématiques** et des **Classes Préparatoires**.
 
 Les cours, séries, devoirs et corrigés publiés sur ce site sont rédigés pour ses élèves, puis mis à disposition de tous.
 
@@ -16,7 +16,7 @@ Les cours, séries, devoirs et corrigés publiés sur ce site sont rédigés pou
 ## L'approche
 
 - **Rigueur** : définitions, théorèmes et démonstrations conformes au programme officiel.
-- **Progression** : de la Première Bac SM aux Prépas, un fil pédagogique cohérent.
+- **Progression** : de la 1re Bac SM aux Prépas, un fil pédagogique cohérent.
 - **Pratique** : séries d'exercices, QCM interactifs et sujets d'examen corrigés.
 - **Accessibilité** : les ressources sont gratuites et téléchargeables en PDF ; les corrigés demandent une inscription par e-mail, également gratuite.
 
@@ -35,7 +35,7 @@ Le site évolue en permanence. Une coquille, un lien cassé, une correction à a
 ## Commencer
 
 <div class="next-steps">
-  <a href="/premiere/"><strong>Première Bac SM →</strong></a>
-  <a href="/terminale/"><strong>Terminale SM →</strong></a>
+  <a href="/premiere/"><strong>1re Bac SM →</strong></a>
+  <a href="/terminale/"><strong>2e Bac SM →</strong></a>
   <a href="/prepas/"><strong>Classes Prépas →</strong></a>
 </div>

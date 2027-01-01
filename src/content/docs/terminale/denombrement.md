@@ -1,6 +1,6 @@
 ---
 title: Le Dénombrement
-description: "Cours, fiche résumé, corrections, QCM et séries d'exercices consultables en ligne — Dénombrement (Terminale SM)."
+description: "Cours, fiche résumé, corrections, QCM et séries d'exercices consultables en ligne — Dénombrement (2e Bac SM)."
 sidebar:
   order: 4
 ---
@@ -72,4 +72,4 @@ Testez vos connaissances, puis validez pour voir votre score.
 ## Pour aller plus loin
 
 - [Probabilités →](/terminale/probabilites)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

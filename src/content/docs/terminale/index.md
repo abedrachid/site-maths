@@ -1,18 +1,18 @@
 ---
-title: Terminale Sciences Mathématiques
-description: Cours en PDF, séries d'exercices et sujets d'examen pour la Terminale Sciences Maths — préparation au Baccalauréat SM (Maroc).
+title: 2e Bac Sciences Mathématiques
+description: Cours en PDF, séries d'exercices et sujets d'examen pour la 2e Bac Sciences Maths — préparation au Baccalauréat SM (Maroc).
 ---
 
 <div style="margin:.5rem 0 2rem;padding:1.6rem 1.8rem;border-radius:16px;background:linear-gradient(135deg,#0c2036,#123156);color:white;">
   <p style="margin:0 0 .4rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#b9c8dc;">Baccalauréat Sciences Mathématiques</p>
-  <h2 style="font-family:var(--me-font-display);font-weight:600;font-size:1.5rem;margin:0 0 .5rem;border:none;color:white;">Terminale SM</h2>
+  <h2 style="font-family:var(--me-font-display);font-weight:600;font-size:1.5rem;margin:0 0 .5rem;border:none;color:white;">2e Bac SM</h2>
   <p style="margin:0;color:#cfdcee;font-size:.95rem;line-height:1.6;max-width:560px;">Chaque chapitre réunit son <strong style="color:#fff;">cours en PDF</strong> et ses <strong style="color:#fff;">séries d'exercices (planches)</strong>. Choisissez un chapitre pour commencer.</p>
 </div>
 
 <div class="me-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;justify-content:space-between;margin:0 0 1.75rem;padding:1.2rem 1.4rem;border:1px solid var(--sl-color-gray-5);border-left:4px solid #C8932B;border-radius:12px;background:var(--sl-color-black);">
   <div style="flex:1;min-width:220px;">
     <p style="margin:0 0 .3rem;font-size:.72rem;font-weight:700;color:#C8932B;letter-spacing:.05em;">À LIRE EN PREMIER — EXAMEN NATIONAL</p>
-    <p style="margin:0 0 .2rem;font-size:1rem;font-weight:600;color:var(--sl-color-white);">La rédaction obligatoire en Terminale Sciences Mathématiques</p>
+    <p style="margin:0 0 .2rem;font-size:1rem;font-weight:600;color:var(--sl-color-white);">La rédaction obligatoire en 2e Bac Sciences Mathématiques</p>
     <p style="margin:0;font-size:.82rem;color:var(--sl-color-gray-3);">Ce qu'il faut impérativement écrire, chapitre par chapitre, pour obtenir la totalité des points — d'après le cadre de référence de l'examen national (PDF).</p>
   </div>
   <div style="display:flex;gap:.5rem;flex-wrap:wrap;flex-shrink:0;">
@@ -28,7 +28,7 @@ description: Cours en PDF, séries d'exercices et sujets d'examen pour la Termin
 <div class="me-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;justify-content:space-between;margin:1rem 0 1.75rem;padding:1.2rem 1.4rem;border:1px solid var(--sl-color-gray-5);border-left:4px solid #1f4f8f;border-radius:12px;background:var(--sl-color-black);">
   <div style="flex:1;min-width:220px;">
     <p style="margin:0 0 .3rem;font-size:.72rem;font-weight:700;color:#1f4f8f;letter-spacing:.05em;">RÉVISION</p>
-    <p style="margin:0 0 .2rem;font-size:1rem;font-weight:600;color:var(--sl-color-white);">Révision de 1ère Bac SM</p>
+    <p style="margin:0 0 .2rem;font-size:1rem;font-weight:600;color:var(--sl-color-white);">Révision de 1re Bac SM</p>
     <p style="margin:0;font-size:.82rem;color:var(--sl-color-gray-3);">« Cap sur la Terminale SM » — remettez à niveau vos acquis avant les chapitres.</p>
   </div>
   <a href="/terminale/revision-premiere" style="flex-shrink:0;background:#1f4f8f;color:white;padding:.6rem 1.3rem;border-radius:9999px;text-decoration:none;font-weight:700;font-size:.85rem;">Ouvrir →</a>
@@ -190,11 +190,11 @@ description: Cours en PDF, séries d'exercices et sujets d'examen pour la Termin
     </div>
   </a>
 
-  <a href="/terminale/integrales-aires" class="me-card" style="text-decoration:none;">
+  <a href="/terminale/calcul-integral" class="me-card" style="text-decoration:none;">
     <div style="height:100%;padding:1.2rem 1.3rem;border:1px solid var(--sl-color-gray-5);border-left:4px solid #1f4f8f;border-radius:12px;background:var(--sl-color-black);">
       <p style="margin:0 0 .35rem;font-size:.72rem;font-weight:700;color:#1f4f8f;letter-spacing:.05em;">CHAPITRE 12</p>
-      <p style="margin:0 0 .3rem;font-size:1rem;font-weight:600;color:var(--sl-color-white);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">Aires et intégrales <span class="me-badge me-badge--wip">En cours</span></p>
-      <p style="margin:0;font-size:.8rem;color:var(--sl-color-gray-3);">QCM interactif corrigé</p>
+      <p style="margin:0 0 .3rem;font-size:1rem;font-weight:600;color:var(--sl-color-white);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">Calcul intégral <span class="me-badge me-badge--wip">En cours</span></p>
+      <p style="margin:0;font-size:.8rem;color:var(--sl-color-gray-3);">QCM interactifs corrigés · Vidéos</p>
     </div>
   </a>
 
@@ -216,8 +216,8 @@ description: Cours en PDF, séries d'exercices et sujets d'examen pour la Termin
 
 </div>
 
-:::note[Bientôt disponibles]
-Intégration · Arithmétique
+:::note[Bientôt disponible]
+Arithmétique
 :::
 
 ## Ressources d'entraînement

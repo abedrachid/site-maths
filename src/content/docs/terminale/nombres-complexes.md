@@ -1,11 +1,11 @@
 ---
 title: Nombres complexes
-description: "Trois QCM interactifs corrigés — Nombres complexes (Terminale SM) : calcul dans ℂ, trigonométrie, second degré, racines n-ièmes, géométrie, cocyclicité et transformations."
+description: "Trois QCM interactifs corrigés — Nombres complexes (2e Bac SM) : calcul dans ℂ, trigonométrie, second degré, racines n-ièmes, géométrie, cocyclicité et transformations."
 sidebar:
   order: 13
 ---
 
-Chapitre « Nombres complexes » (Terminale Sciences Mathématiques) : calcul dans ℂ, module et argument, formules de Moivre et d'Euler, second degré à coefficients complexes, racines n-ièmes, alignement, orthogonalité, cocyclicité et transformations du plan.
+Chapitre « Nombres complexes » (2e Bac Sciences Mathématiques) : calcul dans ℂ, module et argument, formules de Moivre et d'Euler, second degré à coefficients complexes, racines n-ièmes, alignement, orthogonalité, cocyclicité et transformations du plan.
 
 <div id="qcm" style="scroll-margin-top:5rem;"></div>
 
@@ -35,4 +35,4 @@ Le cours, les exercices et les capsules vidéo de ce chapitre seront ajoutés pr
 
 - [Suites numériques →](/terminale/suites)
 - [Dénombrement →](/terminale/denombrement)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

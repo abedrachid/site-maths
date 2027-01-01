@@ -1,6 +1,6 @@
 ---
 title: Suites numériques
-description: "Cours, exercices et corrigés — Suites numériques (Terminale PC)."
+description: "Cours, exercices et corrigés — Suites numériques (2e Bac PC)."
 sidebar:
   order: 3
 ---
@@ -26,4 +26,4 @@ Les documents du chapitre **Suites numériques** sont consultables ci-dessous. C
 
 ---
 
-- [← Retour à la Terminale PC](/terminale-pc/)
+- [← Retour à la 2e Bac PC](/terminale-pc/)

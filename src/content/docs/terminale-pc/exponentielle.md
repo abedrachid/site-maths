@@ -1,6 +1,6 @@
 ---
 title: Fonction exponentielle
-description: "Cours, exercices et corrigés — Fonction exponentielle (Terminale PC)."
+description: "Cours, exercices et corrigés — Fonction exponentielle (2e Bac PC)."
 sidebar:
   order: 5
 ---
@@ -26,4 +26,4 @@ Les documents du chapitre **Fonction exponentielle** sont consultables ci-dessou
 
 ---
 
-- [← Retour à la Terminale PC](/terminale-pc/)
+- [← Retour à la 2e Bac PC](/terminale-pc/)

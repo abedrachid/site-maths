@@ -1,6 +1,6 @@
 ---
 title: Calcul intégral
-description: "Cours, exercices et corrigés — Calcul intégral (Terminale PC)."
+description: "Cours, exercices et corrigés — Calcul intégral (2e Bac PC)."
 sidebar:
   order: 6
 ---
@@ -26,4 +26,4 @@ Les documents du chapitre **Calcul intégral** sont consultables ci-dessous. Cli
 
 ---
 
-- [← Retour à la Terminale PC](/terminale-pc/)
+- [← Retour à la 2e Bac PC](/terminale-pc/)

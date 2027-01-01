@@ -1,6 +1,6 @@
 ---
 title: Équations différentielles
-description: "Cours, exercices et corrigés — Équations différentielles (Terminale PC)."
+description: "Cours, exercices et corrigés — Équations différentielles (2e Bac PC)."
 sidebar:
   order: 7
 ---
@@ -26,4 +26,4 @@ Les documents du chapitre **Équations différentielles** sont consultables ci-d
 
 ---
 
-- [← Retour à la Terminale PC](/terminale-pc/)
+- [← Retour à la 2e Bac PC](/terminale-pc/)

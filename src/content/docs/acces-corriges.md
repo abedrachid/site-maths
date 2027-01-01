@@ -10,7 +10,7 @@ Merci, votre inscription est confirmée ! **Les corrigés et les vidéos sont ma
 
 Vous pouvez retourner à vos chapitres : les onglets **« Corrections »** et les **vidéos de correction** s'ouvrent désormais directement.
 
-- [Terminale — Limites et continuité](/terminale/limites)
+- [2e Bac SM — Limites et continuité](/terminale/limites)
 - [Retour à l'accueil](/)
 
 :::note[Bon à savoir]

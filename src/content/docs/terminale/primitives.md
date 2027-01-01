@@ -1,6 +1,6 @@
 ---
 title: Primitives
-description: "Cours, fiche résumé, corrections, QCM et planches consultables en ligne — Primitives (Terminale SM)."
+description: "Cours, fiche résumé, corrections, QCM et planches consultables en ligne — Primitives (2e Bac SM)."
 sidebar:
   order: 3
 ---
@@ -98,6 +98,7 @@ Testez vos connaissances, puis validez pour voir votre score.
 
 ## Pour aller plus loin
 
+- [Calcul intégral →](/terminale/calcul-integral)
 - [Dérivabilité →](/terminale/derivabilite)
 - [Limites et continuité →](/terminale/limites)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

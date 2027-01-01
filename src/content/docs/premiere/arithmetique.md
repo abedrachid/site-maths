@@ -1,6 +1,6 @@
 ---
 title: Arithmétique
-description: "Cours, fiche résumé, corrections, QCM et séries d'exercices consultables en ligne — Arithmétique (Première Bac SM)."
+description: "Cours, fiche résumé, corrections, QCM et séries d'exercices consultables en ligne — Arithmétique (1re Bac SM)."
 sidebar:
   order: 2
 ---
@@ -72,4 +72,4 @@ Testez vos connaissances, puis validez pour voir votre score.
 ## Pour aller plus loin
 
 - [Dénombrement →](/premiere/denombrement)
-- [Retour à la Première Bac SM →](/premiere/)
+- [Retour à la 1re Bac SM →](/premiere/)

@@ -1,6 +1,6 @@
 ---
 title: Le Dénombrement
-description: "Cours, fiche résumé, corrections, QCM et séries d'exercices consultables en ligne — Dénombrement (Première Bac SM)."
+description: "Cours, fiche résumé, corrections, QCM et séries d'exercices consultables en ligne — Dénombrement (1re Bac SM)."
 sidebar:
   order: 1
 ---
@@ -72,4 +72,4 @@ Testez vos connaissances, puis validez pour voir votre score.
 ## Pour aller plus loin
 
 - [Arithmétique →](/premiere/arithmetique)
-- [Retour à la Première Bac SM →](/premiere/)
+- [Retour à la 1re Bac SM →](/premiere/)

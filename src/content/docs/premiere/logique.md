@@ -1,6 +1,6 @@
 ---
 title: Logique et raisonnement
-description: "Cours, fiche résumé, QCM interactifs corrigés (dont deux QCM de révision de 20 questions), séries d'exercices et leurs corrigés détaillés consultables en ligne — Initiation à la logique et aux modes de raisonnement (Première Bac SM)."
+description: "Cours, fiche résumé, QCM interactifs corrigés (dont deux QCM de révision de 20 questions), séries d'exercices et leurs corrigés détaillés consultables en ligne — Initiation à la logique et aux modes de raisonnement (1re Bac SM)."
 sidebar:
   order: 1
 ---
@@ -64,4 +64,4 @@ La version imprimable (énoncé et corrigé détaillé) de chaque QCM se trouve 
 ## Pour aller plus loin
 
 - [Dénombrement →](/premiere/denombrement)
-- [Retour à la Première Bac SM →](/premiere/)
+- [Retour à la 1re Bac SM →](/premiere/)

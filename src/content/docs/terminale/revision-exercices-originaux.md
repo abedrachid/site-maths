@@ -1,11 +1,11 @@
 ---
 title: "Partie V — Neuf exercices originaux"
-description: "Révision 1ère Bac SM — Neuf exercices originaux : cours, exercices et corrigés consultables en ligne (PDF)."
+description: "Révision 1re Bac SM — Neuf exercices originaux : cours, exercices et corrigés consultables en ligne (PDF)."
 sidebar:
   order: 5
 ---
 
-**Révision de 1ère Bac SM — Partie V.** Exercices de synthèse composés spécialement, ouvrant sur des résultats classiques (Vandermonde, Jordan, série de Bâle…). Cours, exercices et corrigés sont consultables ci-dessous ou téléchargeables en PDF.
+**Révision de 1re Bac SM — Partie V.** Exercices de synthèse composés spécialement, ouvrant sur des résultats classiques (Vandermonde, Jordan, série de Bâle…). Cours, exercices et corrigés sont consultables ci-dessous ou téléchargeables en PDF.
 
 ## Documents — Neuf exercices originaux
 
@@ -30,4 +30,4 @@ sidebar:
 
 - [← Partie IV — Étude de fonctions](/terminale/revision-etude-fonctions)
 - [Document complet « Cap sur la Terminale SM » →](/terminale/revision-premiere)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

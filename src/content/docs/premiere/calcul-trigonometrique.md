@@ -1,6 +1,6 @@
 ---
 title: Calcul trigonométrique
-description: "Cours, formulaire complet et formulaire express consultables en ligne — Calcul trigonométrique (Première Bac SM)."
+description: "Cours, formulaire complet et formulaire express consultables en ligne — Calcul trigonométrique (1re Bac SM)."
 sidebar:
   order: 4
 ---
@@ -31,4 +31,4 @@ Le **Cours**, le **Formulaire complet** et le **Formulaire express** du chapitre
 ## Pour aller plus loin
 
 - [Arithmétique →](/premiere/arithmetique)
-- [Retour à la Première Bac SM →](/premiere/)
+- [Retour à la 1re Bac SM →](/premiere/)

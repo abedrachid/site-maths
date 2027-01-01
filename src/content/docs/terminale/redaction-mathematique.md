@@ -1,6 +1,6 @@
 ---
 title: Rédaction mathématique
-description: "Guide de rédaction mathématique pour la Terminale SM : grands principes, application correcte des théorèmes, langage des fonctions et check-list de la copie parfaite."
+description: "Guide de rédaction mathématique pour la 2e Bac SM : grands principes, application correcte des théorèmes, langage des fonctions et check-list de la copie parfaite."
 sidebar:
   order: 1
 ---
@@ -25,6 +25,6 @@ Avant-propos · Les grands principes de la rédaction · Appliquer correctement 
 
 ## Pour aller plus loin
 
-- [Révision de 1ère Bac SM →](/terminale/revision-premiere)
+- [Révision de 1re Bac SM →](/terminale/revision-premiere)
 - [Limites et continuité →](/terminale/limites)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

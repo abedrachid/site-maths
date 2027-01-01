@@ -2,7 +2,7 @@
   {
     "id": "prem-2026-09-07",
     "date": "2026-09-07",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Logique et raisonnement",
     "titre": "Irrationalité de √2 + √3",
     "enonce": "Montrer que le nombre $\\sqrt{2}+\\sqrt{3}$ est irrationnel (on admet que $\\sqrt{6}$ est irrationnel).",
@@ -15,7 +15,7 @@
   {
     "id": "prem-2026-09-14",
     "date": "2026-09-14",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Suites & récurrence",
     "titre": "Identité de Cassini",
     "enonce": "Soit $(u_n)$ la suite de Fibonacci : $u_0=0$, $u_1=1$ et $u_{n+2}=u_{n+1}+u_n$. Montrer que pour tout $n\\in\\mathbb{N}$, $$u_n\\,u_{n+2}-u_{n+1}^2=(-1)^{n+1}.$$",
@@ -28,7 +28,7 @@
   {
     "id": "prem-2026-09-21",
     "date": "2026-09-21",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Logique et raisonnement",
     "titre": "Irrationalité de √(n/(n+1))",
     "enonce": "Soit $n\\in\\mathbb{N}^*$. Montrer que $$\\sqrt{\\frac{n}{n+1}}\\notin\\mathbb{Q}.$$",
@@ -41,7 +41,7 @@
   {
     "id": "prem-2026-09-28",
     "date": "2026-09-28",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Ensembles et applications",
     "titre": "Parties de cardinal pair et impair",
     "enonce": "Soit $E$ un ensemble fini à $n\\ge 1$ éléments. Montrer que $E$ possède autant de parties de cardinal pair que de parties de cardinal impair.",
@@ -54,7 +54,7 @@
   {
     "id": "prem-2026-10-05",
     "date": "2026-10-05",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Logique et raisonnement",
     "titre": "Carrés modulo 4",
     "enonce": "1) Montrer que le carré d'un entier est congru à $0$ ou $1$ modulo $4$.\\n\\n2) En déduire qu'aucun entier de la forme $4k+3$ n'est somme des carrés de deux entiers.",
@@ -67,7 +67,7 @@
   {
     "id": "prem-2026-10-12",
     "date": "2026-10-12",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Suites & récurrence",
     "titre": "Un produit télescopique",
     "enonce": "Montrer que pour tout entier $n\\ge 2$, $$\\prod_{k=2}^{n}\\left(1-\\frac{1}{k^2}\\right)=\\frac{n+1}{2n}.$$",
@@ -80,7 +80,7 @@
   {
     "id": "prem-2026-10-19",
     "date": "2026-10-19",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Généralités sur les fonctions",
     "titre": "La bijection x ↦ x/(1+|x|)",
     "enonce": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\dfrac{x}{1+|x|}$. Montrer que $f$ réalise une bijection de $\\mathbb{R}$ sur $\\left]-1,1\\right[$ et déterminer $f^{-1}$.",
@@ -93,7 +93,7 @@
   {
     "id": "prem-2026-10-26",
     "date": "2026-10-26",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Ensembles et applications",
     "titre": "Image directe de l'image réciproque",
     "enonce": "Soit $f:E\\to F$. Montrer que pour toute partie $B\\subseteq F$, $$f\\big(f^{-1}(B)\\big)=B\\cap f(E).$$",
@@ -106,7 +106,7 @@
   {
     "id": "prem-2026-11-02",
     "date": "2026-11-02",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Logique et raisonnement",
     "titre": "Récurrence : majoration de ∑ 1/k²",
     "enonce": "Montrer par récurrence que pour tout entier $n\\ge 1$, $$\\sum_{k=1}^{n}\\frac{1}{k^2}\\ \\le\\ 2-\\frac{1}{n}.$$",
@@ -119,7 +119,7 @@
   {
     "id": "prem-2026-11-09",
     "date": "2026-11-09",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Suites & récurrence",
     "titre": "Suite uₙ₊₁ = √(2+uₙ)",
     "enonce": "Soit $(u_n)$ définie par $u_0=1$ et $u_{n+1}=\\sqrt{2+u_n}$. Montrer que pour tout $n$, $1\\le u_n<2$, puis que $(u_n)$ est strictement croissante.",
@@ -132,7 +132,7 @@
   {
     "id": "prem-2026-11-16",
     "date": "2026-11-16",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Généralités sur les fonctions",
     "titre": "Un encadrement : x/(1+x²)",
     "enonce": "Montrer que pour tout $x\\in\\mathbb{R}$, $$-\\frac12\\ \\le\\ \\frac{x}{1+x^2}\\ \\le\\ \\frac12,$$ et préciser quand chaque borne est atteinte.",
@@ -145,7 +145,7 @@
   {
     "id": "prem-2026-11-23",
     "date": "2026-11-23",
-    "niveau": "Première Bac SM",
+    "niveau": "1re Bac SM",
     "theme": "Ensembles et applications",
     "titre": "Injectivité et f(A∩B)",
     "enonce": "Soit $f:E\\to F$. Montrer que $f$ est injective si et seulement si, pour toutes parties $A,B$ de $E$, $$f(A\\cap B)=f(A)\\cap f(B).$$",

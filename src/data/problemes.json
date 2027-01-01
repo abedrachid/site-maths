@@ -20,7 +20,7 @@
   {
     "id": "2026-s35",
     "date": "2026-08-24",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "titre": "Radicaux emboîtés",
     "enonce": "Résoudre dans $\\mathbb{R}$ :\n$$\\sqrt{x + 3 - 4\\sqrt{x-1}} \\ + \\ \\sqrt{x + 8 - 6\\sqrt{x-1}} \\ = \\ 1.$$",
     "indice": "Posez $t = \\sqrt{x-1} \\ge 0$ et faites apparaître des carrés parfaits sous les racines.",

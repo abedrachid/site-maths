@@ -1,6 +1,6 @@
 ---
 title: Fonction logarithme
-description: "Cours, fiche résumé, QCM, exercices et problèmes consultables en ligne — Fonction logarithme (Terminale SM)."
+description: "Cours, fiche résumé, QCM, exercices et problèmes consultables en ligne — Fonction logarithme (2e Bac SM)."
 sidebar:
   order: 6
 ---
@@ -48,4 +48,4 @@ L'onglet **Chapitre complet** (32 pages) réunit le cours, la fiche, le QCM de 2
 - [Dérivabilité →](/terminale/derivabilite)
 - [Primitives →](/terminale/primitives)
 - [Fonction exponentielle →](/terminale/exponentielle)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

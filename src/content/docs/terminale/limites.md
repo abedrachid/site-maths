@@ -1,6 +1,6 @@
 ---
 title: Limites et continuité
-description: "Cours, fiche résumé, corrections, QCM (dont deux QCM de révision corrigés sur les chapitres 1–2) et planches consultables en ligne — Limites et continuité (Terminale SM)."
+description: "Cours, fiche résumé, corrections, QCM (dont deux QCM de révision corrigés sur les chapitres 1–2) et planches consultables en ligne — Limites et continuité (2e Bac SM)."
 sidebar:
   order: 1
 ---
@@ -142,4 +142,4 @@ Deux corrections animées au format court (idéales sur téléphone) : le calcul
 
 - [Dérivabilité — Rolle, T.A.F, I.A.F →](/terminale/derivabilite)
 - [Primitives →](/terminale/primitives)
-- [Retour à la Terminale SM →](/terminale/)
+- [Retour à la 2e Bac SM →](/terminale/)

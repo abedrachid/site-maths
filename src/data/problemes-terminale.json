@@ -2,7 +2,7 @@
   {
     "id": "term-2026-09-07",
     "date": "2026-09-07",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Limites et continuité",
     "titre": "Cordes horizontales de longueur 1/n",
     "enonce": "Soit $n\\in\\mathbb{N}^*$ et $f:[0,1]\\to\\mathbb{R}$ une fonction continue telle que $f(0)=f(1)$. Montrer qu'il existe $c\\in\\left[0,\\,1-\\tfrac1n\\right]$ tel que $$f\\!\\left(c+\\tfrac1n\\right)=f(c).$$",
@@ -15,7 +15,7 @@
   {
     "id": "term-2026-09-14",
     "date": "2026-09-14",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Limites et continuité",
     "titre": "Équation fonctionnelle de Cauchy",
     "enonce": "Soit $f:\\mathbb{R}\\to\\mathbb{R}$ une fonction **continue** telle que $f(x+y)=f(x)+f(y)$ pour tous réels $x,y$. Montrer que $f(x)=f(1)\\,x$ pour tout $x\\in\\mathbb{R}$.",
@@ -28,7 +28,7 @@
   {
     "id": "term-2026-09-21",
     "date": "2026-09-21",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Limites et continuité",
     "titre": "Racines des sommes exponentielles tronquées",
     "enonce": "Soit $n\\in\\mathbb{N}$. On considère les polynômes $P_n$ définis par\n$$P_n(x)=\\sum_{k=0}^{n}\\frac{x^k}{k!}=1+x+\\frac{x^2}{2!}+\\cdots+\\frac{x^n}{n!}.$$\nMontrer que $P_n$ n'admet pas de racine réelle si $n$ est pair, et que $P_n$ admet une unique racine réelle si $n$ est impair.",
@@ -41,7 +41,7 @@
   {
     "id": "term-2026-09-28",
     "date": "2026-09-28",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Primitives",
     "titre": "La série alternée de ln 2",
     "enonce": "Pour $n\\in\\mathbb{N}$, on pose $\\displaystyle I_n=\\int_0^1 \\frac{x^{n}}{1+x}\\,dx$.\n\n1) Montrer que $I_n+I_{n+1}=\\dfrac{1}{n+1}$ et que $I_n\\to 0$.\n\n2) En déduire que $\\displaystyle\\sum_{k=1}^{n}\\frac{(-1)^{k-1}}{k}\\ \\xrightarrow[n\\to\\infty]{}\\ \\ln 2$.",
@@ -54,7 +54,7 @@
   {
     "id": "term-2026-10-05",
     "date": "2026-10-05",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Dérivabilité (Rolle, TAF)",
     "titre": "Les racines de la dérivée n-ième de (x²−1)ⁿ",
     "enonce": "Soit $n\\ge 1$ et $f(x)=(x^2-1)^n$. On note $f^{(n)}$ sa dérivée $n$-ième. Montrer que $f^{(n)}$ possède exactement $n$ racines distinctes dans $\\left]-1,1\\right[$.",
@@ -67,7 +67,7 @@
   {
     "id": "term-2026-10-12",
     "date": "2026-10-12",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Fonctions ln & exp",
     "titre": "Discussion de eˣ = m x",
     "enonce": "Discuter, selon le paramètre réel $m$, le nombre de solutions réelles de l'équation $$e^{x}=m\\,x.$$",
@@ -80,7 +80,7 @@
   {
     "id": "term-2026-10-19",
     "date": "2026-10-19",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Primitives",
     "titre": "Une primitive par quantité conjuguée",
     "enonce": "Déterminer une primitive sur $[0,+\\infty[$ de $$f(x)=\\frac{1}{\\sqrt{x}+\\sqrt{x+1}}.$$",
@@ -93,7 +93,7 @@
   {
     "id": "term-2026-10-26",
     "date": "2026-10-26",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Dérivabilité (Rolle, TAF)",
     "titre": "Monotonie de f(x)/x",
     "enonce": "Soit $f:[0,+\\infty[\\to\\mathbb{R}$ dérivable, avec $f(0)=0$ et $f'$ **croissante**. Montrer que $g(x)=\\dfrac{f(x)}{x}$ est croissante sur $\\left]0,+\\infty\\right[$.",
@@ -106,7 +106,7 @@
   {
     "id": "term-2026-11-02",
     "date": "2026-11-02",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Limites et continuité",
     "titre": "Comportement asymptotique d'une suite",
     "enonce": "Soit $(u_n)_{n\\ge1}$ définie par $u_1=1$ et $u_{n+1}=u_n+\\dfrac{1}{u_n}$. Montrer que $u_n\\to+\\infty$, puis que $$\\lim_{n\\to\\infty}\\frac{u_n}{\\sqrt{2n}}=1.$$",
@@ -119,7 +119,7 @@
   {
     "id": "term-2026-11-09",
     "date": "2026-11-09",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Fonctions ln & exp",
     "titre": "Un encadrement du nombre e",
     "enonce": "1) Montrer que pour tout entier $n\\ge1$,\n$$\\frac{1}{n+1}<\\ln\\!\\left(\\frac{n+1}{n}\\right)<\\frac{1}{n}.$$\n\n2) En déduire que pour tout $n\\ge1$,\n$$\\left(1+\\frac1n\\right)^{n}<e<\\left(1+\\frac1n\\right)^{n+1}.$$",
@@ -132,7 +132,7 @@
   {
     "id": "term-2026-11-16",
     "date": "2026-11-16",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Primitives",
     "titre": "Primitive de eˣ cos x",
     "enonce": "Déterminer une primitive sur $\\mathbb{R}$ de $g(x)=e^{x}\\cos x$.",
@@ -145,7 +145,7 @@
   {
     "id": "term-2026-11-23",
     "date": "2026-11-23",
-    "niveau": "Terminale SM",
+    "niveau": "2e Bac SM",
     "theme": "Dérivabilité (Rolle, TAF)",
     "titre": "Deux pentes de somme imposée",
     "enonce": "Soit $f:[0,1]\\to\\mathbb{R}$ dérivable, avec $f(0)=0$ et $f(1)=1$. Montrer qu'il existe deux réels **distincts** $a,b\\in\\,]0,1[$ tels que $$\\frac{1}{f'(a)}+\\frac{1}{f'(b)}=2.$$",

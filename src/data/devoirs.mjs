@@ -52,9 +52,9 @@ export const SESSION_COURANTE = now.getMonth() >= 5 ? now.getFullYear() : now.ge
 
 /* ── Niveaux ── */
 export const NIVEAUX = {
-  premiere:       { label: '1ère Bac SM',      court: '1ère SM',  couleur: '#2b6f8a' },
-  terminale:      { label: 'Terminale SM',     court: 'Term. SM', couleur: '#1f4f8f' },
-  'terminale-pc': { label: 'Terminale PC/SVT', court: 'Term. PC', couleur: '#b3922e' },
+  premiere:       { label: '1re Bac SM',      court: '1re SM',  couleur: '#2b6f8a' },
+  terminale:      { label: '2e Bac SM',     court: '2e SM', couleur: '#1f4f8f' },
+  'terminale-pc': { label: '2e Bac PC/SVT', court: '2e PC', couleur: '#b3922e' },
   prepas:         { label: 'Classes Prépas',   court: 'Prépas',   couleur: '#059669' },
 };
 
@@ -200,7 +200,7 @@ export const devoirs = [
     sujet: '/pdf/premiere/bacs-blancs/bb1-sujet.pdf', corrige: '/pdf/premiere/bacs-blancs/bb1-corrige.pdf' },
   { type: 'eb', niveau: 'premiere', annee: 2026, categorie: 'Bac blanc', titre: 'Bac blanc 2', chapitres: 'Arithmétique · Suites · Étude de fonctions', duree: '3 h',
     sujet: '/pdf/premiere/bacs-blancs/bb2-sujet.pdf', corrige: '/pdf/premiere/bacs-blancs/bb2-corrige.pdf' },
-  { type: 'eb', niveau: 'premiere', annee: 2026, categorie: 'Bac blanc', titre: 'Bac blanc 3', chapitres: 'Tout le programme de 1ère Bac SM', duree: '3 h',
+  { type: 'eb', niveau: 'premiere', annee: 2026, categorie: 'Bac blanc', titre: 'Bac blanc 3', chapitres: 'Tout le programme de 1re Bac SM', duree: '3 h',
     sujet: '/pdf/premiere/bacs-blancs/bb3-sujet.pdf', corrige: '/pdf/premiere/bacs-blancs/bb3-corrige.pdf' },
 
   /* ───────────── CLASSES PRÉPAS ───────────── */

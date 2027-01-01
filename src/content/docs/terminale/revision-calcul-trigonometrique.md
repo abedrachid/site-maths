@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-**Chapitre de révision distinct** — proposé au cours de l'année **2026/2027**, en complément de la révision de 1ère Bac SM. Cercle trigonométrique, valeurs remarquables, formules d'addition et de duplication, équations et inéquations trigonométriques. Le cours et les formulaires sont consultables ci-dessous ou téléchargeables en PDF.
+**Chapitre de révision distinct** — proposé au cours de l'année **2026/2027**, en complément de la révision de 1re Bac SM. Cercle trigonométrique, valeurs remarquables, formules d'addition et de duplication, équations et inéquations trigonométriques. Le cours et les formulaires sont consultables ci-dessous ou téléchargeables en PDF.
 
 ## Documents — Calcul trigonométrique
 
@@ -28,5 +28,5 @@ Le **Cours**, le **Formulaire complet** et le **Formulaire express** du chapitre
 
 ## Pour aller plus loin
 
-- [Révision de 1ère Bac SM](/terminale/revision-premiere)
-- [Retour à la Terminale SM →](/terminale/)
+- [Révision de 1re Bac SM](/terminale/revision-premiere)
+- [Retour à la 2e Bac SM →](/terminale/)

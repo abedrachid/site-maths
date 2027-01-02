@@ -202,6 +202,8 @@ export default defineConfig({
     // l'accueil et les pages de niveau sont prioritaires, les cours/chapitres
     // sont mis à jour régulièrement, les pages utilitaires le sont peu.
     sitemap({
+      // Page d'essai du tuteur : accès réservé, hors référencement.
+      filter: (page) => !page.includes('/essai-tuteur'),
       changefreq: 'monthly',
       priority: 0.7,
       lastmod: new Date(),

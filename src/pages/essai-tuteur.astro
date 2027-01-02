@@ -1,0 +1,309 @@
+---
+// Page d'essai du tuteur IA, hors menu et hors moteurs de recherche.
+// Aucun corrigé ici : la fiche reste côté serveur (functions/api/tuteur.js).
+// Aucun script de statistiques ni service externe : l'élève peut être mineur.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
+import 'katex/dist/katex.min.css';
+import katex from 'katex';
+
+const f = (tex: string, displayMode = false) => katex.renderToString(tex, { displayMode });
+const definition = f(String.raw`I_n=\int_0^1 x^n e^x\,dx`, true);
+const questions = [
+  `Calculer ${f('I_0')}, puis ${f('I_1')} à l'aide d'une intégration par parties.`,
+  `Montrer que, pour tout ${f(String.raw`n\in\mathbb N`)}, ${f('I_{n+1}=e-(n+1)I_n')}.`,
+  `Montrer que, pour tout ${f(String.raw`n\in\mathbb N`)}, ${f(String.raw`\dfrac1{n+1}\le I_n\le\dfrac e{n+1}`)}. En déduire ${f(String.raw`\lim\limits_{n\to+\infty} I_n`)}.`,
+  `Montrer que ${f(String.raw`\lim\limits_{n\to+\infty} nI_n=e`)}.`,
+];
+const symboles = ['∫', 'xⁿ', 'eˣ', 'Iₙ', 'Iₙ₊₁', '≤', '→', '∞'];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Tuteur IA (essai) — MathsElites</title>
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <header>
+      <h1>Tuteur de maths</h1>
+      <p>Cherchez l'exercice à votre rythme. Le tuteur donne des indices et réagit à vos réponses.</p>
+    </header>
+
+    <main id="entree">
+      <form class="carte" id="porte">
+        <h2>Entrer</h2>
+        <p>Cet essai est réservé. Écrivez le code donné par votre professeur.</p>
+        <label for="code">Code d'accès</label>
+        <input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required />
+        <ul>
+          <li>Le tuteur est une intelligence artificielle, pas une personne. Il peut se tromper : en cas de doute, demandez à votre professeur.</li>
+          <li>N'écrivez ni votre nom ni aucune information personnelle.</li>
+          <li>Vos messages sont envoyés à Anthropic, la société qui fournit l'IA, pour obtenir la réponse. Ce site ne les enregistre pas.</li>
+        </ul>
+        <button class="principal">Commencer</button>
+        <p class="alerte" id="refus" role="alert" hidden></p>
+      </form>
+    </main>
+
+    <main id="travail" hidden>
+      <section aria-labelledby="t-exo">
+        <h2 id="t-exo">Exercice</h2>
+        <p>Pour tout entier naturel <Fragment set:html={f('n')} />, on pose</p>
+        <div set:html={definition} />
+        <p class="note">Choisissez la question que vous cherchez.</p>
+        <div id="questions">
+          {questions.map((q, i) => (
+            <button type="button" data-q={i + 1} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <small>Question {i + 1}</small>
+              <span set:html={q} />
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section class="carte" aria-labelledby="t-dis">
+        <div class="tete">
+          <h2 id="t-dis">Discussion</h2>
+          <button type="button" id="recommencer">Recommencer</button>
+        </div>
+        <div id="fil" role="log" tabindex="0" aria-labelledby="t-dis"></div>
+        <div class="rangee" id="symboles" role="group" aria-label="Symboles à insérer">
+          {symboles.map((s) => <button type="button">{s}</button>)}
+        </div>
+        <label for="texte">Votre message, <span id="q-courante">question 1</span></label>
+        <textarea id="texte" rows="3" maxlength="1500" placeholder="Par exemple : I1 = e - 1 ?"></textarea>
+        <div class="rangee">
+          <button type="button" class="principal" id="envoyer">Envoyer</button>
+          <button type="button" id="copier">Copier la discussion</button>
+        </div>
+        <p class="note" id="etat" role="status"></p>
+        <p class="note">Intelligence artificielle : elle peut se tromper. Pas d'information personnelle. Un problème avec une réponse ? Copiez la discussion et montrez-la à votre professeur.</p>
+      </section>
+    </main>
+  </body>
+</html>
+
+<script>
+  import katex from 'katex';
+
+  type Tour = { role: 'user' | 'assistant'; content: string };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const CLE = 'me-tuteur-essai'; // effacé à la fermeture de l'onglet
+  let etat = { code: '', question: 1, historique: '[]', signature: '' };
+  let occupe = false;
+
+  const garder = () => { try { sessionStorage.setItem(CLE, JSON.stringify(etat)); } catch {} };
+  const tours = (): Tour[] => JSON.parse(etat.historique);
+  const echapper = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  // Tout est échappé ; seuls les formules, le gras et les paragraphes sont mis en forme.
+  function mettreEnForme(s: string) {
+    const formules: string[] = [];
+    s = s.replace(/[\uE000\uE001]/g, '').replace(
+      /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\$([^$\n]+?)\$|\\\(([\s\S]+?)\\\)/g,
+      (tout, a, b, c, d) => {
+        const bloc = a ?? b;
+        let h: string;
+        try { h = katex.renderToString(bloc ?? c ?? d, { displayMode: bloc != null, throwOnError: false }); }
+        catch { h = echapper(tout); }
+        return `\uE000${formules.push(h) - 1}\uE001`;
+      },
+    );
+    return echapper(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .split(/\n{2,}/)
+      .map((p) => `<p>${p.trim().replace(/\n/g, '<br>')}</p>`)
+      .join('')
+      .replace(/\uE000(\d+)\uE001/g, (_, i) => formules[+i] ?? '');
+  }
+
+  function bulle(role: Tour['role'], texte: string) {
+    const d = document.createElement('div');
+    d.className = role;
+    const qui = document.createElement('b');
+    qui.textContent = role === 'user' ? 'Vous' : 'Tuteur (IA)';
+    const corps = document.createElement('div');
+    if (role === 'user') corps.textContent = texte;
+    else corps.innerHTML = mettreEnForme(texte);
+    d.append(qui, corps);
+    $('fil').append(d);
+    return d;
+  }
+
+  function dessiner() {
+    const fil = $('fil');
+    fil.replaceChildren();
+    const liste = tours();
+    if (!liste.length) {
+      const p = document.createElement('p');
+      p.className = 'note';
+      p.textContent = 'Écrivez votre première idée, même incomplète, ou dites ce qui vous bloque.';
+      fil.append(p);
+    }
+    for (const t of liste) bulle(t.role, t.content);
+    fil.scrollTop = fil.scrollHeight;
+  }
+
+  function choisir(n: number) {
+    etat.question = n;
+    for (const b of document.querySelectorAll<HTMLElement>('#questions button')) b.setAttribute('aria-pressed', String(+b.dataset.q! === n));
+    $('q-courante').textContent = `question ${n}`;
+    garder();
+  }
+
+  async function appeler(corps: object) {
+    let r: Response;
+    try {
+      r = await fetch('/api/tuteur', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
+    } catch { throw new Error('Pas de connexion. Vérifiez Internet, puis réessayez.'); }
+    const d = await r.json().catch(() => null);
+    if (!r.ok || !d) throw new Error(d?.erreur ?? "Le tuteur n'est pas disponible pour le moment.");
+    return d;
+  }
+
+  function ouvrir() {
+    $('entree').hidden = true;
+    $('travail').hidden = false;
+    choisir(etat.question);
+    dessiner();
+  }
+
+  $('porte').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bouton = $('porte').querySelector('button')!;
+    const code = $<HTMLInputElement>('code').value.trim();
+    bouton.disabled = true;
+    $('refus').hidden = true;
+    try {
+      await appeler({ code, verifier: true });
+      etat.code = code;
+      garder();
+      ouvrir();
+      $('texte').focus();
+    } catch (err) {
+      $('refus').textContent = (err as Error).message;
+      $('refus').hidden = false;
+    }
+    bouton.disabled = false;
+  });
+
+  async function envoyer() {
+    const zone = $<HTMLTextAreaElement>('texte');
+    const texte = zone.value.trim();
+    if (!texte || occupe) return;
+    occupe = true;
+    for (const id of ['envoyer', 'recommencer']) $<HTMLButtonElement>(id).disabled = true;
+    zone.value = '';
+    $('etat').textContent = 'Le tuteur réfléchit…';
+    dessiner();
+    if (!tours().length) $('fil').replaceChildren();
+    bulle('user', `[Question ${etat.question}] ${texte}`).scrollIntoView({ block: 'nearest' });
+    try {
+      const d = await appeler({ code: etat.code, question: etat.question, texte, historique: etat.historique, signature: etat.signature });
+      etat.historique = d.historique;
+      etat.signature = d.signature;
+      garder();
+      dessiner();
+      $('etat').textContent = '';
+    } catch (err) {
+      dessiner();
+      if (!zone.value) zone.value = texte; // le message n'est pas perdu
+      $('etat').textContent = (err as Error).message;
+    }
+    occupe = false;
+    for (const id of ['envoyer', 'recommencer']) $<HTMLButtonElement>(id).disabled = false;
+  }
+
+  $('envoyer').addEventListener('click', envoyer);
+  $('texte').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); envoyer(); }
+  });
+  $('questions').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (b) choisir(+b.dataset.q!);
+  });
+  $('symboles').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    const z = $<HTMLTextAreaElement>('texte');
+    if (b) { z.setRangeText(b.textContent!, z.selectionStart, z.selectionEnd, 'end'); z.focus(); }
+  });
+  // Deux clics pour effacer : pas de boîte de dialogue, pas d'effacement par erreur.
+  let confirmer = 0;
+  $('recommencer').addEventListener('click', () => {
+    const b = $('recommencer');
+    if (!confirmer && tours().length) {
+      b.textContent = 'Effacer la discussion ?';
+      confirmer = window.setTimeout(() => { confirmer = 0; b.textContent = 'Recommencer'; }, 4000);
+      return;
+    }
+    clearTimeout(confirmer);
+    confirmer = 0;
+    b.textContent = 'Recommencer';
+    etat.historique = '[]';
+    etat.signature = '';
+    garder();
+    dessiner();
+    $('etat').textContent = '';
+  });
+  $('copier').addEventListener('click', async () => {
+    const t = tours().map((x) => `${x.role === 'user' ? 'Élève' : 'Tuteur (IA)'} : ${x.content}`).join('\n\n');
+    try {
+      if (!t) throw 0;
+      await navigator.clipboard.writeText(t);
+      $('etat').textContent = 'Discussion copiée.';
+    } catch { $('etat').textContent = t ? "La copie n'a pas fonctionné. Sélectionnez le texte à la main." : 'La discussion est vide.'; }
+  });
+
+  try {
+    const garde = JSON.parse(sessionStorage.getItem(CLE) ?? 'null');
+    if (garde?.code) { etat = garde; ouvrir(); }
+  } catch {}
+</script>
+
+<style is:global>
+  :root { --navy: #0c2340; --bleu: #1f4f8f; --or: #c9a227; --creme: #f8f6f2; --ligne: #d9d2c4; --doux: #55606f; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--creme); color: var(--navy); font: 16px/1.55 'Inter Variable', system-ui, sans-serif; }
+  h1, h2 { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0; }
+  h1 { font-size: clamp(26px, 4vw, 36px); }
+  h2 { font-size: 22px; }
+  header { background: var(--navy); color: #fff; border-bottom: 4px solid var(--or); padding: 22px max(16px, calc(50vw - 604px)); }
+  header p { margin: 6px 0 0; color: #d5e0ee; }
+  main { padding: 24px max(16px, calc(50vw - 604px)); }
+  #entree { max-width: 620px; margin: 0 auto; padding-inline: 16px; }
+  #travail { display: grid; gap: 24px; }
+  #travail > * { min-width: 0; }
+  @media (min-width: 900px) { #travail { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+  .carte { background: #fff; border: 1px solid var(--ligne); border-radius: 14px; padding: 18px; display: grid; gap: 12px; }
+  .carte p, .carte ul { margin: 0; }
+  .carte ul { padding-left: 20px; display: grid; gap: 6px; color: var(--doux); font-size: 15px; }
+  label { font-weight: 600; }
+  button, input, textarea { font: inherit; color: inherit; }
+  input, textarea { width: 100%; font-size: 16px; background: var(--creme); border: 1px solid #8b93a0; border-radius: 10px; padding: 10px 12px; }
+  textarea { resize: vertical; }
+  button { min-height: 44px; border: 1px solid var(--ligne); border-radius: 10px; background: #fff; padding: 8px 14px; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button.principal { background: var(--bleu); border-color: var(--bleu); color: #fff; font-weight: 600; }
+  :focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+  .note { color: var(--doux); font-size: 15px; }
+  .alerte { border: 1px solid #b91c1c; border-radius: 10px; padding: 8px 12px; }
+  .tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .rangee { display: flex; flex-wrap: wrap; gap: 8px; }
+  #symboles button { min-width: 44px; padding: 6px 10px; }
+  #questions { display: grid; gap: 8px; }
+  #questions button { text-align: start; padding: 12px 14px; overflow-x: auto; }
+  #questions button[aria-pressed='true'] { border: 2px solid var(--bleu); padding: 11px 13px; }
+  #questions small { display: block; color: var(--bleu); font-size: 14px; font-weight: 600; }
+  #fil { height: clamp(260px, 46vh, 520px); overflow-y: auto; display: flex; flex-direction: column; gap: 14px; overflow-wrap: anywhere; }
+  #fil > div { max-width: 92%; flex: none; }
+  #fil b { display: block; font-size: 14px; color: var(--doux); }
+  #fil .user { align-self: flex-end; background: #e7edf6; border-radius: 12px; padding: 8px 14px; white-space: pre-wrap; }
+  #fil .assistant p { margin: 4px 0 8px; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; margin: 0.5em 0; padding: 4px 0; }
+</style>

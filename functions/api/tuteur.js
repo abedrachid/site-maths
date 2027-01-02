@@ -1,6 +1,6 @@
 /* ────────────────────────────────────────────────────────────
    MathsElites — Tuteur IA, partie serveur (Cloudflare Pages Functions)
-   Adresse : POST /api/tuteur     Page élève : src/pages/essai-tuteur.astro
+   Adresse : POST /api/tuteur     Page élève : src/pages/preparation-exam-autonomie.astro
 
    CE DÉPÔT EST PUBLIC : ne jamais y écrire la clé API, le code
    d'accès, la fiche ou un corrigé. Tout se règle dans Cloudflare,
